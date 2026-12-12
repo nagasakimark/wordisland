@@ -1,0 +1,19 @@
+{
+  "_help": "Pet species and colours. Leave art empty to use the built-in placeholder drawing. To use real art, set art to a layered SVG file (see docs/ART.md).",
+  "species": {
+    "chirpa":  { "name": "Chirpa",  "ja": "チルパ",   "about": "A little bird who loves to sing.", "shape": "bird",   "art": "" },
+    "stellox": { "name": "Stellox", "ja": "ステロックス", "about": "A star fox who loves the night sky.", "shape": "fox",    "art": "" },
+    "mochi":   { "name": "Mochi",   "ja": "モチ",     "about": "A soft bunny who loves to jump.", "shape": "bunny",  "art": "" },
+    "pebble":  { "name": "Pebble",  "ja": "ペブル",   "about": "A turtle who loves to swim.", "shape": "turtle", "art": "" },
+    "puddle":  { "name": "Puddle",  "ja": "パドル",   "about": "A frog who loves rainy days.", "shape": "frog",   "art": "" },
+    "bramble": { "name": "Bramble", "ja": "ブランブル", "about": "A bear cub who loves honey.", "shape": "bear",   "art": "" }
+  },
+  "colors": {
+    "red":    { "name": "red",    "ja": "あか",   "main": "#f2716b", "shade": "#c9504c", "belly": "#ffd9cf" },
+    "blue":   { "name": "blue",   "ja": "あお",   "main": "#5fa8f0", "shade": "#3f7fc4", "belly": "#d8ecff" },
+    "yellow": { "name": "yellow", "ja": "きいろ", "main": "#f6cd4c", "shade": "#d1a42a", "belly": "#fff4cc" },
+    "green":  { "name": "green",  "ja": "みどり", "main": "#72c96b", "shade": "#4f9e4a", "belly": "#e0f7d8" },
+    "purple": { "name": "purple", "ja": "むらさき", "main": "#a985e6", "shade": "#7f5fc0", "belly": "#ece3ff" },
+    "pink":   { "name": "pink",   "ja": "ピンク", "main": "#f59ac4", "shade": "#d1709d", "belly": "#ffe3f0" }
+  }
+}

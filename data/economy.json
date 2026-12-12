@@ -1,0 +1,20 @@
+{
+  "_help": "Every coin rule in one place. Run `node tools/economy-sim.mjs` after changing anything here.",
+  "baseCoinsPerRound": 40,
+  "baseRoundSeconds": 180,
+  "minRoundFactor": 0.25,
+  "maxRoundFactor": 1.5,
+  "firstClearMultiplier": 3,
+  "personalBestBonus": 10,
+  "guessMs": 900,
+  "perActivityTaper": [[3, 1], [6, 0.5], [9999, 0.25]],
+  "dailyTaper": [[300, 1], [500, 0.5], [999999, 0.25]],
+  "restedPerDayAway": 50,
+  "restedMax": 150,
+  "fountain": { "bankMax": 3, "coins": [15, 20, 25, 30, 40], "foodChance": 0.3 },
+  "kitchenCoinLimit": 50,
+  "bagSize": 40,
+  "sellBackRate": 0.5,
+  "petTalkPerDay": 3,
+  "startingCoins": 100
+}

@@ -1,0 +1,40 @@
+{
+  "_help": "Shop items. Every item name is a textbook word. kind food: single use, raises full. kind toy: reusable, raises fun. pic is a placeholder emoji until item art exists (set art to an image path to use a picture instead).",
+  "items": {
+    "apple":          { "name": "apple",          "ja": "りんご",       "kind": "food", "price": 6,  "full": 12, "pic": "🍎" },
+    "banana":         { "name": "banana",         "ja": "バナナ",       "kind": "food", "price": 6,  "full": 12, "pic": "🍌" },
+    "milk":           { "name": "milk",           "ja": "ぎゅうにゅう", "kind": "food", "price": 5,  "full": 8,  "pic": "🥛" },
+    "juice":          { "name": "juice",          "ja": "ジュース",     "kind": "food", "price": 8,  "full": 10, "fun": 3, "pic": "🧃" },
+    "bread":          { "name": "bread",          "ja": "パン",         "kind": "food", "price": 8,  "full": 15, "pic": "🍞" },
+    "rice ball":      { "name": "rice ball",      "ja": "おにぎり",     "kind": "food", "price": 10, "full": 20, "pic": "🍙" },
+    "sandwich":       { "name": "sandwich",       "ja": "サンドイッチ", "kind": "food", "price": 15, "full": 25, "pic": "🥪" },
+    "omelet":         { "name": "omelet",         "ja": "オムレツ",     "kind": "food", "price": 15, "full": 25, "pic": "🍳" },
+    "salad":          { "name": "salad",          "ja": "サラダ",       "kind": "food", "price": 12, "full": 18, "clean": 3, "pic": "🥗" },
+    "soup":           { "name": "soup",           "ja": "スープ",       "kind": "food", "price": 12, "full": 20, "pic": "🍲" },
+    "pancake":        { "name": "pancake",        "ja": "パンケーキ",   "kind": "food", "price": 20, "full": 30, "fun": 5, "pic": "🥞" },
+    "hamburger":      { "name": "hamburger",      "ja": "ハンバーガー", "kind": "food", "price": 25, "full": 35, "pic": "🍔" },
+    "spaghetti":      { "name": "spaghetti",      "ja": "スパゲッティ", "kind": "food", "price": 25, "full": 35, "pic": "🍝" },
+    "curry and rice": { "name": "curry and rice", "ja": "カレーライス", "kind": "food", "price": 30, "full": 40, "pic": "🍛" },
+    "ramen":          { "name": "ramen",          "ja": "ラーメン",     "kind": "food", "price": 30, "full": 40, "pic": "🍜" },
+    "pizza":          { "name": "pizza",          "ja": "ピザ",         "kind": "food", "price": 30, "full": 40, "fun": 5, "pic": "🍕" },
+    "sushi":          { "name": "sushi",          "ja": "すし",         "kind": "food", "price": 35, "full": 40, "pic": "🍣" },
+    "cake":           { "name": "cake",           "ja": "ケーキ",       "kind": "food", "price": 40, "full": 30, "fun": 15, "pic": "🍰" },
+    "ice cream":      { "name": "ice cream",      "ja": "アイスクリーム", "kind": "food", "price": 25, "full": 15, "fun": 12, "pic": "🍨" },
+    "rice":           { "name": "rice",           "ja": "ごはん",       "kind": "food", "price": 0,  "full": 15, "pic": "🍚", "kitchenOnly": true },
+
+    "ball":           { "name": "ball",           "ja": "ボール",       "kind": "toy", "price": 40,  "fun": 25, "pic": "⚽" },
+    "yo-yo":          { "name": "yo-yo",          "ja": "ヨーヨー",     "kind": "toy", "price": 50,  "fun": 25, "pic": "🪀" },
+    "jump rope":      { "name": "jump rope",      "ja": "なわとび",     "kind": "toy", "price": 60,  "fun": 30, "pic": "🪢" },
+    "comic book":     { "name": "comic book",     "ja": "まんが",       "kind": "toy", "price": 80,  "fun": 30, "pic": "📚" },
+    "puzzle":         { "name": "puzzle",         "ja": "パズル",       "kind": "toy", "price": 90,  "fun": 35, "pic": "🧩" },
+    "kite":           { "name": "kite",           "ja": "たこ",         "kind": "toy", "price": 120, "fun": 35, "pic": "🪁" },
+    "teddy bear":     { "name": "teddy bear",     "ja": "くまのぬいぐるみ", "kind": "toy", "price": 150, "fun": 40, "pic": "🧸" },
+    "drum":           { "name": "drum",           "ja": "たいこ",       "kind": "toy", "price": 200, "fun": 45, "pic": "🥁" },
+    "guitar":         { "name": "guitar",         "ja": "ギター",       "kind": "toy", "price": 300, "fun": 50, "pic": "🎸" },
+    "robot":          { "name": "robot",          "ja": "ロボット",     "kind": "toy", "price": 350, "fun": 50, "pic": "🤖" }
+  },
+  "shops": {
+    "food": { "name": "Food Shop", "ja": "たべもの や", "keeper": "Mr. Bun", "stock": ["apple","banana","milk","juice","bread","rice ball","sandwich","omelet","salad","soup","pancake","hamburger","spaghetti","curry and rice","ramen","pizza","sushi","cake","ice cream"], "daily": 9 },
+    "toy":  { "name": "Toy Shop",  "ja": "おもちゃ や", "keeper": "Ms. Pop", "stock": ["ball","yo-yo","jump rope","comic book","puzzle","kite","teddy bear","drum","guitar","robot"], "daily": 6 }
+  }
+}

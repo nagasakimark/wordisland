@@ -1,0 +1,83 @@
+{
+  "_help": "Pet Talk questions by unit. The pet asks q. The first answer in a is correct; the others are wrong on purpose (wrong grammar or they don't answer the question). reply is what the pet says after a right answer.",
+  "nh5-u1": [
+    { "q": "What sport do you like?", "ja": "どんなスポーツがすき？", "a": ["I like soccer.", "I'm soccer.", "Yes, I can."], "reply": "Me too! Let's play soccer!" },
+    { "q": "What subject do you like?", "ja": "どんな教科がすき？", "a": ["I like music.", "It's music.", "No, I don't music."], "reply": "Music is fun!" },
+    { "q": "Do you like math?", "ja": "算数はすき？", "a": ["Yes, I do.", "Yes, I am.", "I'm math."], "reply": "Great!" },
+    { "q": "Do you like P.E.?", "ja": "体育はすき？", "a": ["No, I don't.", "No, I can't.", "No, it is."], "reply": "OK! I like P.E. a little." }
+  ],
+  "nh5-u2": [
+    { "q": "When is your birthday?", "ja": "たんじょうびはいつ？", "a": ["My birthday is May fifth.", "My birthday is five May.", "I'm May."], "reply": "Happy birthday in May!" },
+    { "q": "What do you want for your birthday?", "ja": "たんじょうびに何がほしい？", "a": ["I want a watch.", "I'm a watch.", "It's April."], "reply": "A watch is cool!" },
+    { "q": "What do you want for your birthday?", "ja": "たんじょうびに何がほしい？", "a": ["I want a comic book.", "I want comic book.", "I like birthday."], "reply": "I love comic books!" }
+  ],
+  "nh5-u3": [
+    { "q": "Can you swim?", "ja": "およげる？", "a": ["Yes, I can.", "Yes, I do.", "I swim."], "reply": "Let's swim together!" },
+    { "q": "Can you play the piano?", "ja": "ピアノをひける？", "a": ["No, I can't.", "No, I don't.", "I'm piano."], "reply": "That's OK. I can't too!" },
+    { "q": "What can you do?", "ja": "何ができる？", "a": ["I can dance.", "I can dancing.", "Yes, I can."], "reply": "Wow! Show me!" },
+    { "q": "Can a penguin fly?", "ja": "ペンギンは飛べる？", "a": ["No, it can't.", "Yes, it is.", "No, I don't."], "reply": "Right! But it can swim fast." }
+  ],
+  "nh5-u4": [
+    { "q": "Who is this?", "ja": "これはだれ？", "a": ["This is my friend.", "This is friend my.", "Yes, it is."], "reply": "Nice to meet you, friend!" },
+    { "q": "Is your friend kind?", "ja": "友だちはやさしい？", "a": ["Yes. He is kind.", "Yes. He can kind.", "Yes. I'm kind he."], "reply": "Kind friends are the best." },
+    { "q": "What is she like?", "ja": "かのじょはどんな人？", "a": ["She is funny.", "She can funny.", "He is she."], "reply": "Funny people make me happy!" }
+  ],
+  "nh5-u5": [
+    { "q": "Where is the zoo?", "ja": "どうぶつえんはどこ？", "a": ["Go straight. Turn left.", "It's a zoo.", "Yes, I go."], "reply": "Thank you! Let's go!" },
+    { "q": "Where is the cat?", "ja": "ネコはどこ？", "a": ["It's under the desk.", "It's under desk the.", "I'm a cat."], "reply": "I see it! Hello, cat!" },
+    { "q": "Where do you want to go?", "ja": "どこへ行きたい？", "a": ["Let's go to the park.", "Let's go the park to.", "I'm the park."], "reply": "Yay! The park!" }
+  ],
+  "nh5-u6": [
+    { "q": "What would you like?", "ja": "何になさいますか？", "a": ["I'd like pizza, please.", "I like pizza is.", "Yes, I would."], "reply": "Here you are!" },
+    { "q": "How much is it?", "ja": "いくら？", "a": ["It's five hundred yen.", "It's yen five.", "I'm five hundred."], "reply": "OK. Here you are." },
+    { "q": "What would you like to drink?", "ja": "何を飲みますか？", "a": ["I'd like green tea.", "I'd green tea like.", "No, I don't."], "reply": "Green tea is yummy." }
+  ],
+  "nh5-u7": [
+    { "q": "What season do you like?", "ja": "どの季節がすき？", "a": ["I like summer.", "I'm summer.", "Summer is like."], "reply": "Summer is fun! We can swim." },
+    { "q": "What can you do in winter?", "ja": "冬に何ができる？", "a": ["You can go skiing.", "You can skiing go.", "It's winter."], "reply": "Skiing is exciting!" },
+    { "q": "What can you eat in Japan?", "ja": "日本で何が食べられる？", "a": ["You can eat sushi.", "You can sushi eat.", "I'm Japan."], "reply": "Yummy!" }
+  ],
+  "nh5-u8": [
+    { "q": "Who is your hero?", "ja": "あなたのヒーローはだれ？", "a": ["My hero is my mother.", "My hero my mother is.", "Yes, she is."], "reply": "Your mother is great!" },
+    { "q": "What is she good at?", "ja": "かのじょは何がとくい？", "a": ["She is good at singing.", "She good at sing.", "She can good."], "reply": "I want to hear her sing!" },
+    { "q": "What does he do?", "ja": "かれの仕事は？", "a": ["He is a doctor.", "He is doctor a.", "He can doctor."], "reply": "Doctors help people." }
+  ],
+  "nh6-u1": [
+    { "q": "Where are you from?", "ja": "どこの出身？", "a": ["I'm from Japan.", "I'm Japan from.", "I like Japan is."], "reply": "Japan is a nice country!" },
+    { "q": "What are you good at?", "ja": "何がとくい？", "a": ["I'm good at drawing.", "I'm good drawing at.", "Yes, I'm good."], "reply": "Can you draw me?" },
+    { "q": "What is your favorite sport?", "ja": "いちばんすきなスポーツは？", "a": ["My favorite sport is soccer.", "My sport favorite soccer.", "I'm soccer."], "reply": "Soccer is cool!" }
+  ],
+  "nh6-u2": [
+    { "q": "What time do you get up?", "ja": "何時に起きる？", "a": ["I usually get up at six.", "I get usually up six.", "It's six get up."], "reply": "Wow, early!" },
+    { "q": "Do you walk your dog?", "ja": "犬の散歩をする？", "a": ["I sometimes walk my dog.", "I walk sometimes dog my.", "Yes, I'm dog."], "reply": "Dogs love walks!" },
+    { "q": "What time do you go to bed?", "ja": "何時にねる？", "a": ["I go to bed at nine.", "I go bed nine at.", "I'm bed."], "reply": "Good night at nine!" }
+  ],
+  "nh6-u3": [
+    { "q": "How was your weekend?", "ja": "週末はどうだった？", "a": ["It was fun.", "It is fun yesterday.", "I'm weekend."], "reply": "I'm glad!" },
+    { "q": "Where did you go?", "ja": "どこへ行った？", "a": ["I went to the park.", "I go to the park yesterday.", "I went the park to."], "reply": "The park is great!" },
+    { "q": "What did you eat?", "ja": "何を食べた？", "a": ["I ate pizza.", "I eat pizza last week.", "I ate is pizza."], "reply": "Yum!" }
+  ],
+  "nh6-u4": [
+    { "q": "Where do you want to go?", "ja": "どこへ行きたい？", "a": ["I want to go to France.", "I want go France to.", "I'm France."], "reply": "Ooh la la! France!" },
+    { "q": "Why?", "ja": "どうして？", "a": ["I want to eat good food.", "I want eat to good food.", "Yes, I want."], "reply": "Me too! I love food!" },
+    { "q": "What can you do in Egypt?", "ja": "エジプトで何ができる？", "a": ["You can ride a camel.", "You can a camel ride.", "It's Egypt can."], "reply": "A camel ride! Fun!" }
+  ],
+  "nh6-u5": [
+    { "q": "Where is your T-shirt from?", "ja": "Tシャツはどこの国から？", "a": ["It's from China.", "It's China from.", "I'm from T-shirt."], "reply": "Cool T-shirt!" },
+    { "q": "Where is this cheese from?", "ja": "このチーズはどこから？", "a": ["It's from France.", "It from France is.", "Yes, it's cheese."], "reply": "Cheese! Yummy!" }
+  ],
+  "nh6-u6": [
+    { "q": "Where do lions live?", "ja": "ライオンはどこに住んでいる？", "a": ["Lions live in the savanna.", "Lions in the savanna live.", "Lions is savanna."], "reply": "Roar! Right!" },
+    { "q": "Where do sea turtles live?", "ja": "ウミガメはどこに住んでいる？", "a": ["Sea turtles live in the sea.", "Sea turtles lives sea.", "I'm a sea turtle."], "reply": "Splash!" },
+    { "q": "What can we do?", "ja": "わたしたちは何ができる？", "a": ["We can plant trees.", "We can trees plant.", "Yes, we can't."], "reply": "Let's save the animals!" }
+  ],
+  "nh6-u7": [
+    { "q": "What is your best memory?", "ja": "いちばんの思い出は？", "a": ["My best memory is the school trip.", "My memory best school trip.", "I'm memory."], "reply": "That sounds fun!" },
+    { "q": "What did you enjoy?", "ja": "何を楽しんだ？", "a": ["I enjoyed the sports day.", "I enjoy sports day yesterday.", "I enjoyed is sports day."], "reply": "Sports day is exciting!" }
+  ],
+  "nh6-u8": [
+    { "q": "What do you want to be?", "ja": "何になりたい？", "a": ["I want to be a vet.", "I want be vet to.", "I'm want vet."], "reply": "You can help animals like me!" },
+    { "q": "What club do you want to join?", "ja": "何部に入りたい？", "a": ["I want to join the tennis team.", "I want join tennis to.", "I'm tennis club."], "reply": "Tennis is cool!" },
+    { "q": "Why?", "ja": "どうして？", "a": ["I like animals.", "I'm like animals.", "Animals like is."], "reply": "I like you!" }
+  ]
+}

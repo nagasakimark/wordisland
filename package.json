@@ -1,0 +1,12 @@
+{
+  "name": "wordisland",
+  "private": true,
+  "type": "module",
+  "description": "Word Island: an English study pet world. Static site, no build step.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "sim": "node tools/economy-sim.mjs",
+    "precache": "node tools/build-precache.mjs",
+    "serve": "python3 -m http.server 8080"
+  }
+}
