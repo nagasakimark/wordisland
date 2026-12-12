@@ -7,7 +7,8 @@ import { setVoice, loadRecorded } from './speech.js';
 import { renderPet } from './petart.js';
 import { NEEDS } from './pet.js';
 import { dayKey, daysBetween } from './util.js';
-import { scenes, AREAS, ACTIVITY_NAMES } from './scenes/world.js';
+import { scenes, AREAS, ACTIVITIES as ACTIVITY_NAMES } from './scenes/world.js';
+import { MILESTONES } from './progress.js';
 import { adoptScene } from './scenes/adopt.js';
 import { recoveryScreen } from './scenes/settings.js';
 
@@ -57,13 +58,18 @@ function shieldInfo() {
   ]);
 }
 
-export function go(route) { location.hash = '#/' + route; }
+export function go(r) {
+  const h = '#/' + r;
+  if (location.hash === h) route(); // same page: draw it again
+  else location.hash = h;
+}
 
 function route() {
   const r = location.hash.replace(/^#\/?/, '') || 'map';
   if (!core.pet() && !r.startsWith('adopt')) { go('adopt'); return; }
   currentRoute = r;
   const [name, ...rest] = r.split('/');
+  if (AREAS[name]?.x !== undefined && !core.areaOpen(name)) { go('map'); return; }
   const scene = name === 'adopt' ? adoptScene : scenes[name] || scenes.map;
   document.body.dataset.scene = name;
   stage.replaceChildren();
@@ -75,6 +81,7 @@ function route() {
 function applySettings() {
   const P = core.S.player;
   document.body.classList.toggle('nohints', !P.hints);
+  document.body.classList.toggle('big-text', !!P.bigText);
   setSound(P.sound);
   setVoice(P.voice);
 }
@@ -96,6 +103,7 @@ async function boot() {
   }
   applySettings();
   core.onChange(() => { applySettings(); renderBar(); });
+  core.hooks.badge = b => setTimeout(() => { sfx('sticker'); toast(`New badge: ${b.icon} ${b.name}!`, `バッジ ゲット：${b.ja}`); }, 600);
   if (core.pet()) core.startVisit();
   window.addEventListener('hashchange', route);
   route();
@@ -113,6 +121,11 @@ function welcome() {
     const g = core.claimWelcomeGift();
     modal([el('h2', t(`${p.name}: "I missed you! How are you?"`, 'あいたかったよ！げんき？')),
       el('p', t(`Welcome back! Here is a gift: ${g.coins} coins and a cake.`, `おかえり！プレゼント：${g.coins}コインとケーキ`))]);
+  } else if (core.session.milestones.length) {
+    const m = core.session.milestones[core.session.milestones.length - 1];
+    const it = core.C.items[m.item];
+    modal([el('div.big-emoji', '📅'), el('h2', t(`${m.days} days on Word Island!`, `ワードアイランド ${m.days}日め！`)),
+      el('p', t(`Thank you for visiting. Here is a present: ${it.pic} ${it.name}.`, 'きてくれて ありがとう！プレゼントだよ。'))]);
   } else if (core.session.restedAdded > 0) {
     toast(`Welcome back! Rested bonus: +${core.session.restedAdded}`, 'おかえり！つぎのゲームでボーナスコイン');
   }

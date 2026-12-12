@@ -2,9 +2,50 @@
   "_help": "Unlock dates for each textbook unit, as MM-DD in the school year (April to March). A unit opens on that date. Grade 5 students see NH5 units; grade 6 students see all of NH5 plus NH6. Change a date and push to GitHub to open or close a unit for everyone.",
   "schoolYearStartsMonth": 4,
   "units": {
-    "nh5-u1": "04-10", "nh5-u2": "05-15", "nh5-u3": "06-15", "nh5-u4": "09-01",
-    "nh5-u5": "10-01", "nh5-u6": "11-01", "nh5-u7": "01-10", "nh5-u8": "02-10",
-    "nh6-u1": "04-10", "nh6-u2": "05-15", "nh6-u3": "06-15", "nh6-u4": "09-01",
-    "nh6-u5": "10-15", "nh6-u6": "11-15", "nh6-u7": "01-10", "nh6-u8": "02-10"
+    "nh5-u1": "04-10",
+    "nh5-u2": "05-15",
+    "nh5-u3": "06-15",
+    "nh5-u4": "09-01",
+    "nh5-u5": "10-01",
+    "nh5-u6": "11-01",
+    "nh5-u7": "01-10",
+    "nh5-u8": "02-10",
+    "nh6-u1": "04-10",
+    "nh6-u2": "05-15",
+    "nh6-u3": "06-15",
+    "nh6-u4": "09-01",
+    "nh6-u5": "10-15",
+    "nh6-u6": "11-15",
+    "nh6-u7": "01-10",
+    "nh6-u8": "02-10"
+  },
+  "areas": {
+    "_help": "An area opens when any of its units is open. [] means always open.",
+    "home": [],
+    "town": [],
+    "market": [],
+    "library": [],
+    "games": [],
+    "festival": [],
+    "cafe": [
+      "nh5-u6"
+    ],
+    "sports": [
+      "nh5-u3"
+    ],
+    "wild": [
+      "nh5-u5",
+      "nh6-u6"
+    ],
+    "jobs": [
+      "nh5-u4",
+      "nh5-u8"
+    ],
+    "sky": [
+      "nh6-u3",
+      "nh6-u4",
+      "nh6-u5",
+      "nh6-u7"
+    ]
   }
 }

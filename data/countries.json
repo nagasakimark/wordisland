@@ -1,0 +1,17 @@
+{
+  "_help": "Sky Port trips. price is the ticket. The pet comes back with a postcard (saw/ate/did), a stamp with a fact, and the souvenir item.",
+  "countries": {
+    "the U.K.":  { "flag": "🇬🇧", "ja": "イギリス", "price": 200, "saw": "Big Ben", "ate": "fish and chips", "did": "rode a red bus", "fact": "People in the U.K. drink a lot of tea.", "souvenir": "tea set" },
+    "France":    { "flag": "🇫🇷", "ja": "フランス", "price": 220, "saw": "the Eiffel Tower", "ate": "bread", "did": "visited a museum", "fact": "France is famous for bread and cheese.", "souvenir": "eiffel tower" },
+    "Egypt":     { "flag": "🇪🇬", "ja": "エジプト", "price": 250, "saw": "the pyramids", "ate": "beans", "did": "rode a camel", "fact": "The pyramids in Egypt are very old.", "souvenir": "pyramid" },
+    "China":     { "flag": "🇨🇳", "ja": "ちゅうごく", "price": 150, "saw": "pandas", "ate": "dumplings", "did": "walked on the Great Wall", "fact": "China has more people than any other country.", "souvenir": "panda plush" },
+    "Australia": { "flag": "🇦🇺", "ja": "オーストラリア", "price": 250, "saw": "koalas", "ate": "meat pie", "did": "went surfing", "fact": "Kangaroos and koalas live in Australia.", "souvenir": "kangaroo plush" },
+    "America":   { "flag": "🇺🇸", "ja": "アメリカ", "price": 250, "saw": "the Statue of Liberty", "ate": "a hamburger", "did": "watched a baseball game", "fact": "America has fifty states.", "souvenir": "teddy statue" },
+    "Brazil":    { "flag": "🇧🇷", "ja": "ブラジル", "price": 300, "saw": "the rain forest", "ate": "fruit", "did": "played soccer", "fact": "Brazil is famous for soccer.", "souvenir": "soccer ball" },
+    "Canada":    { "flag": "🇨🇦", "ja": "カナダ", "price": 220, "saw": "big mountains", "ate": "pancakes", "did": "went skating", "fact": "Canada's flag has a maple leaf.", "souvenir": "maple leaf" },
+    "Italy":     { "flag": "🇮🇹", "ja": "イタリア", "price": 220, "saw": "old buildings", "ate": "pizza", "did": "rode a boat", "fact": "Pizza and spaghetti come from Italy.", "souvenir": "lantern" },
+    "India":     { "flag": "🇮🇳", "ja": "インド", "price": 200, "saw": "the Taj Mahal", "ate": "curry", "did": "saw elephants", "fact": "Many people in India eat curry with their hands.", "souvenir": "globe" },
+    "Korea":     { "flag": "🇰🇷", "ja": "かんこく", "price": 120, "saw": "a palace", "ate": "kimchi", "did": "went shopping", "fact": "Korea is very close to Japan.", "souvenir": "flag" },
+    "Kenya":     { "flag": "🇰🇪", "ja": "ケニア", "price": 300, "saw": "lions and zebras", "ate": "corn", "did": "went on a safari", "fact": "Many wild animals live in Kenya's savanna.", "souvenir": "parrot" }
+  }
+}

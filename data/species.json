@@ -1,19 +1,155 @@
 {
-  "_help": "Pet species and colours. Leave art empty to use the built-in placeholder drawing. To use real art, set art to a layered SVG file (see docs/ART.md).",
-  "species": {
-    "chirpa":  { "name": "Chirpa",  "ja": "チルパ",   "about": "A little bird who loves to sing.", "shape": "bird",   "art": "" },
-    "stellox": { "name": "Stellox", "ja": "ステロックス", "about": "A star fox who loves the night sky.", "shape": "fox",    "art": "" },
-    "mochi":   { "name": "Mochi",   "ja": "モチ",     "about": "A soft bunny who loves to jump.", "shape": "bunny",  "art": "" },
-    "pebble":  { "name": "Pebble",  "ja": "ペブル",   "about": "A turtle who loves to swim.", "shape": "turtle", "art": "" },
-    "puddle":  { "name": "Puddle",  "ja": "パドル",   "about": "A frog who loves rainy days.", "shape": "frog",   "art": "" },
-    "bramble": { "name": "Bramble", "ja": "ブランブル", "about": "A bear cub who loves honey.", "shape": "bear",   "art": "" }
+ "_help": "Pet species and colours. Leave art empty to use the built-in placeholder drawing. To use real art, set art to a layered SVG file (see docs/ART.md).",
+ "species": {
+  "chirpa": {
+   "name": "Chirpa",
+   "ja": "チルパ",
+   "about": "A little bird who loves to sing.",
+   "shape": "bird",
+   "art": ""
   },
-  "colors": {
-    "red":    { "name": "red",    "ja": "あか",   "main": "#f2716b", "shade": "#c9504c", "belly": "#ffd9cf" },
-    "blue":   { "name": "blue",   "ja": "あお",   "main": "#5fa8f0", "shade": "#3f7fc4", "belly": "#d8ecff" },
-    "yellow": { "name": "yellow", "ja": "きいろ", "main": "#f6cd4c", "shade": "#d1a42a", "belly": "#fff4cc" },
-    "green":  { "name": "green",  "ja": "みどり", "main": "#72c96b", "shade": "#4f9e4a", "belly": "#e0f7d8" },
-    "purple": { "name": "purple", "ja": "むらさき", "main": "#a985e6", "shade": "#7f5fc0", "belly": "#ece3ff" },
-    "pink":   { "name": "pink",   "ja": "ピンク", "main": "#f59ac4", "shade": "#d1709d", "belly": "#ffe3f0" }
+  "stellox": {
+   "name": "Stellox",
+   "ja": "ステロックス",
+   "about": "A star fox who loves the night sky.",
+   "shape": "fox",
+   "art": ""
+  },
+  "mochi": {
+   "name": "Mochi",
+   "ja": "モチ",
+   "about": "A soft bunny who loves to jump.",
+   "shape": "bunny",
+   "art": ""
+  },
+  "pebble": {
+   "name": "Pebble",
+   "ja": "ペブル",
+   "about": "A turtle who loves to swim.",
+   "shape": "turtle",
+   "art": ""
+  },
+  "puddle": {
+   "name": "Puddle",
+   "ja": "パドル",
+   "about": "A frog who loves rainy days.",
+   "shape": "frog",
+   "art": ""
+  },
+  "bramble": {
+   "name": "Bramble",
+   "ja": "ブランブル",
+   "about": "A bear cub who loves honey.",
+   "shape": "bear",
+   "art": ""
   }
+ },
+ "colors": {
+  "red": {
+   "name": "red",
+   "ja": "あか",
+   "main": "#f2716b",
+   "shade": "#c9504c",
+   "belly": "#ffd9cf"
+  },
+  "blue": {
+   "name": "blue",
+   "ja": "あお",
+   "main": "#5fa8f0",
+   "shade": "#3f7fc4",
+   "belly": "#d8ecff"
+  },
+  "yellow": {
+   "name": "yellow",
+   "ja": "きいろ",
+   "main": "#f6cd4c",
+   "shade": "#d1a42a",
+   "belly": "#fff4cc"
+  },
+  "green": {
+   "name": "green",
+   "ja": "みどり",
+   "main": "#72c96b",
+   "shade": "#4f9e4a",
+   "belly": "#e0f7d8"
+  },
+  "purple": {
+   "name": "purple",
+   "ja": "むらさき",
+   "main": "#a985e6",
+   "shade": "#7f5fc0",
+   "belly": "#ece3ff"
+  },
+  "pink": {
+   "name": "pink",
+   "ja": "ピンク",
+   "main": "#f59ac4",
+   "shade": "#d1709d",
+   "belly": "#ffe3f0"
+  },
+  "sakura": {
+   "name": "sakura",
+   "ja": "さくら",
+   "main": "#ffc2d6",
+   "shade": "#e893b0",
+   "belly": "#fff0f5",
+   "special": true
+  },
+  "ocean": {
+   "name": "ocean",
+   "ja": "うみ",
+   "main": "#2fb5c9",
+   "shade": "#1f8797",
+   "belly": "#c9f3f7",
+   "special": true
+  },
+  "forest": {
+   "name": "forest",
+   "ja": "もり",
+   "main": "#3f8f56",
+   "shade": "#2c6a3e",
+   "belly": "#cdebc0",
+   "special": true
+  },
+  "starry": {
+   "name": "starry",
+   "ja": "ほしぞら",
+   "main": "#34306e",
+   "shade": "#221f4d",
+   "belly": "#ffe36b",
+   "special": true
+  },
+  "rainbow": {
+   "name": "rainbow",
+   "ja": "にじ",
+   "main": "#ff8fb1",
+   "shade": "#8fb8ff",
+   "belly": "#fff3a0",
+   "special": true
+  },
+  "gold": {
+   "name": "gold",
+   "ja": "きん",
+   "main": "#f2c443",
+   "shade": "#c8961e",
+   "belly": "#fff2c2",
+   "special": true
+  },
+  "pumpkin": {
+   "name": "pumpkin",
+   "ja": "かぼちゃ",
+   "main": "#ff9a3c",
+   "shade": "#cf6f19",
+   "belly": "#ffe1b8",
+   "special": true
+  },
+  "snow": {
+   "name": "snow",
+   "ja": "ゆき",
+   "main": "#f4f8ff",
+   "shade": "#c4d4ea",
+   "belly": "#ffffff",
+   "special": true
+  }
+ }
 }

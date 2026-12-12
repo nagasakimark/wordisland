@@ -24,6 +24,19 @@ export function newSave(now = Date.now()) {
     shopTalk: {},
     log: [],
     backup: { last: 0, remindedDay: '' },
+    closet: {},
+    rooms: { active: 'room', list: { room: { name: 'My room', wall: 'peach wallpaper', floor: 'wood floor', items: [] } } },
+    stats: {},
+    badges: {},
+    medals: {},
+    notice: { day: '', tasks: [] },
+    milestones: {},
+    albumRewards: {},
+    quest: null,
+    trips: { current: null, stamps: {}, postcards: [] },
+    events: {},
+    arena: { rank: 0, wins: 0 },
+    seen: {},
   };
 }
 
@@ -38,7 +51,7 @@ export function migrate(save) {
   // Fill in any field added since (keeps old saves loading after small additions).
   const base = newSave(save.createdAt || Date.now());
   for (const k of Object.keys(base)) if (save[k] === undefined) save[k] = base[k];
-  for (const k of ['player', 'econ', 'visits', 'games', 'talk', 'fountain', 'backup'])
+  for (const k of ['player', 'econ', 'visits', 'games', 'talk', 'fountain', 'backup', 'rooms', 'notice', 'trips', 'arena'])
     for (const kk of Object.keys(base[k])) if (save[k][kk] === undefined) save[k][kk] = base[k][kk];
   return save;
 }

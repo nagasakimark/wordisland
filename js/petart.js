@@ -15,7 +15,7 @@ import { C } from './core.js';
 export const MOODS = ['happy', 'excited', 'hungry', 'bored', 'messy', 'sleepy', 'missed'];
 const artCache = new Map();
 
-export function renderPet({ species, color, mood = 'happy', size = 220, still = false }) {
+export function renderPet({ species, color, mood = 'happy', size = 220, still = false, wear = null }) {
   const sp = C.species[species] || Object.values(C.species)[0];
   const col = C.colors[color] || Object.values(C.colors)[0];
   const div = document.createElement('div');
@@ -24,7 +24,7 @@ export function renderPet({ species, color, mood = 'happy', size = 220, still = 
   div.dataset.species = species;
   div.style.cssText = `--pet-main:${col.main};--pet-shade:${col.shade};--pet-belly:${col.belly};--pet-line:#3b2b4a;width:${size}px;height:${size}px`;
   if (sp.art) {
-    const fill = svg => { div.innerHTML = svg; };
+    const fill = svg => { div.innerHTML = svg; dressPet(div, wear); };
     if (artCache.has(sp.art)) fill(artCache.get(sp.art));
     else {
       div.innerHTML = placeholderSVG(sp.shape);
@@ -33,7 +33,24 @@ export function renderPet({ species, color, mood = 'happy', size = 220, still = 
         .catch(e => console.warn('pet art failed to load, using placeholder', sp.art, e));
     }
   } else div.innerHTML = placeholderSVG(sp.shape);
+  dressPet(div, wear);
   return div;
+}
+
+// Wearables go into the slot groups. An item with "art" (an SVG/PNG path) is drawn as an image; otherwise its emoji.
+const SLOT_SIZE = { hat: 58, face: 46, neck: 34, body: 60, held: 48, effect: 26 };
+export function dressPet(div, wear) {
+  if (!wear) return;
+  for (const [slot, id] of Object.entries(wear)) {
+    const it = C.items[id];
+    const g = div.querySelector(`.slot-${slot}`);
+    if (!it || !g) continue;
+    const x = +g.dataset.x || 100, y = +g.dataset.y || 100, s = SLOT_SIZE[slot] || 40;
+    const one = (cx, cy, sz) => it.art
+      ? `<image href="${it.art}" x="${cx - sz / 2}" y="${cy - sz / 2}" width="${sz}" height="${sz}"/>`
+      : `<text x="${cx}" y="${cy}" font-size="${sz}" text-anchor="middle" dominant-baseline="central">${it.pic}</text>`;
+    g.innerHTML = slot === 'effect' ? [[30, 40], [170, 50], [20, 130], [182, 120], [100, 14]].map(([a, b], i) => `<g class="fx fx${i}">${one(a, b, s)}</g>`).join('') : one(x, y, s);
+  }
 }
 
 export function setMood(petDiv, mood) { if (petDiv) petDiv.dataset.mood = mood; }
@@ -128,7 +145,8 @@ export function placeholderSVG(shape) {
     <g class="slot slot-neck" data-x="100" data-y="160"></g>
     <g class="slot slot-face" data-x="100" data-y="108"></g>
     <g class="slot slot-hat" data-x="100" data-y="62"></g>
-    <g class="slot slot-held" data-x="160" data-y="150"></g>
+    <g class="slot slot-held" data-x="166" data-y="150"></g>
+    <g class="slot slot-effect"></g>
   </g>
 </svg>`;
 }

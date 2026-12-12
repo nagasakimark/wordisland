@@ -1,8 +1,17 @@
 // Small DOM helpers and shared screens (toast, modal, reward screen).
 import { sfx } from './sfx.js';
-import { speak } from './speech.js';
+import { speak, hasAudio } from './speech.js';
 
 /** el('div.card#id', {onclick}, children...) */
+// Let append/replaceChildren skip null, undefined and false, like el() does, so a "cond ? x : null" never prints "null".
+for (const name of ['append', 'replaceChildren', 'prepend']) {
+  const orig = Element.prototype[name];
+  if (orig.skipEmpty) continue;
+  const wrapped = function (...kids) { return orig.apply(this, kids.filter(k => k != null && k !== false)); };
+  wrapped.skipEmpty = true;
+  Element.prototype[name] = wrapped;
+}
+
 export function el(spec, props = {}, ...kids) {
   if (typeof props !== 'object' || props === null || props instanceof Node || Array.isArray(props)) { kids.unshift(props); props = {}; }
   const m = spec.match(/^([a-z0-9]+)?((?:[.#][\w-]+)*)$/i);
@@ -34,8 +43,9 @@ export function button(en, ja, onclick, cls = '') {
   return el(`button.btn${cls ? '.' + cls.split(' ').join('.') : ''}`, { onclick: e => { sfx('tap'); onclick(e); } }, t(en, ja));
 }
 
-/** A word the student can tap to hear. */
+/** English text. If a recorded file exists for it, it becomes a button that plays it. */
 export function sayable(text, cls = '') {
+  if (!hasAudio(text)) return el(`span.say${cls ? '.' + cls : ''}`, text);
   return el(`button.say${cls ? '.' + cls : ''}`, { onclick: () => speak(text), title: 'Listen' }, text, el('span.spk', '🔊'));
 }
 

@@ -1,0 +1,12 @@
+{
+  "_help": "Seasonal events by date (MM-DD, inclusive). Event items come back every year, so nothing is lost by missing one. grades limits an event to some grades.",
+  "events": [
+    { "id": "newyear", "name": "New Year", "ja": "おしょうがつ", "icon": "🎍", "start": "01-01", "end": "01-15", "greeting": "Happy New Year!", "items": ["kadomatsu"], "gift": "rice ball" },
+    { "id": "graduation", "name": "Graduation", "ja": "そつぎょう", "icon": "🎓", "start": "03-01", "end": "03-25", "greeting": "Congratulations!", "items": ["graduation cap"], "grades": [6] },
+    { "id": "childrensday", "name": "Children's Day", "ja": "こどもの日", "icon": "🎏", "start": "04-25", "end": "05-10", "greeting": "Happy Children's Day!", "items": ["carp streamer"] },
+    { "id": "sportsday", "name": "Sports Day", "ja": "うんどうかい", "icon": "🏃", "start": "05-15", "end": "06-05", "greeting": "Let's do our best!", "items": ["helmet"] },
+    { "id": "summer", "name": "Summer Festival", "ja": "なつまつり", "icon": "🎆", "start": "07-15", "end": "08-31", "greeting": "It's summer! Let's go to the festival!", "items": ["wind chime"] },
+    { "id": "halloween", "name": "Halloween", "ja": "ハロウィン", "icon": "🎃", "start": "10-01", "end": "10-31", "greeting": "Trick or treat!", "items": ["pumpkin mask", "jack-o-lantern", "pumpkin brush"] },
+    { "id": "christmas", "name": "Christmas", "ja": "クリスマス", "icon": "🎄", "start": "12-01", "end": "12-25", "greeting": "Merry Christmas!", "items": ["santa hat", "Christmas tree", "snowman", "snow brush"], "advent": true }
+  ]
+}

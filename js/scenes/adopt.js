@@ -6,6 +6,7 @@ import { el, t, button, toast } from '../ui.js';
 import { renderPet } from '../petart.js';
 import { speak } from '../speech.js';
 import { sfx } from '../sfx.js';
+import { petLevel } from '../progress.js';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth', 'twenty-first', 'twenty-second', 'twenty-third', 'twenty-fourth', 'twenty-fifth', 'twenty-sixth', 'twenty-seventh', 'twenty-eighth', 'twenty-ninth', 'thirtieth', 'thirty-first'];
@@ -13,12 +14,13 @@ const DAYS_IN = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
 export function adoptScene(root, _args, { go }) {
   if (!core.S) return;
-  if (core.pet()) { go('home'); return; }
+  const extra = core.S.pets.length > 0;
+  if (extra && core.S.pets.length >= core.petSlots()) { go('home'); return; }
   const d = { species: null, color: 'blue', name: '', month: null, day: null, grade: core.S.player.grade || 5 };
   let step = 0;
 
   const render = () => {
-    const steps = [chooseSpecies, chooseColor, chooseName, chooseBirthday, chooseGrade];
+    const steps = extra ? [chooseSpecies, chooseColor, chooseName, chooseBirthday, confirmExtra] : [chooseSpecies, chooseColor, chooseName, chooseBirthday, chooseGrade];
     root.replaceChildren(el('div.adopt', el('div.steps', steps.map((_, i) => el(`span.dot${i === step ? '.on' : i < step ? '.done' : ''}`))), steps[step]()));
   };
   const next = () => { sfx('good'); step++; render(); };
@@ -39,7 +41,7 @@ export function adoptScene(root, _args, { go }) {
       el('h1', t('What color do you like?', 'なにいろがすき？')),
       el('div.adopt-split',
         renderPet({ species: d.species, color: d.color, mood: 'excited', size: 240 }),
-        el('div.color-grid', Object.entries(C.colors).map(([id, c]) =>
+        el('div.color-grid', Object.entries(C.colors).filter(([, c]) => !c.special).map(([id, c]) =>
           el(`button.swatch${d.color === id ? '.on' : ''}`, { style: { '--c': c.main }, onclick: () => { d.color = id; speak(`I like ${c.name}.`); render(); } },
             el('span.blob'), t(c.name, c.ja))))),
       el('p.say-line', t(`"I like ${C.colors[d.color].name}."`, '')),
@@ -79,13 +81,20 @@ export function adoptScene(root, _args, { go }) {
         t(g === 5 ? '5th grade' : '6th grade', g === 5 ? '5年生' : '6年生')))),
       el('div.row', button('Back', 'もどる', back, 'alt'), button(`Adopt ${d.name}!`, 'ペットをむかえる', finish, 'big')));
   }
+  function confirmExtra() {
+    return el('div', el('h1', t(`Welcome, ${d.name}!`, 'ようこそ！')), renderPet({ species: d.species, color: d.color, mood: 'excited', size: 220 }),
+      el('div.row', button('Back', 'もどる', back, 'alt'), button(`Adopt ${d.name}!`, 'ペットを むかえる', finish, 'big')));
+  }
   async function finish() {
     const S = core.S;
-    S.player.grade = d.grade;
+    if (extra) {
+      const lvl = Math.max(...S.pets.map(petLevel));
+      if (S.pets.length === 1 && lvl < 15) core.removeCloset('adoption certificate');
+    } else S.player.grade = d.grade;
     S.pets.push({ id: 'p' + Date.now().toString(36), name: d.name, species: d.species, color: d.color,
       birthday: { m: d.month + 1, d: d.day + 1 }, adoptedAt: Date.now(), needs: { full: 80, fun: 80, clean: 90 }, xp: {}, toyUsed: {}, colors: [d.color] });
     S.activePet = S.pets.length - 1;
-    core.addItem('apple', 2, true); core.addItem('ball', 1, true);
+    if (!extra) { core.addItem('apple', 2, true); core.addItem('ball', 1, true); }
     core.startVisit();
     await core.save();
     store.requestPersist();

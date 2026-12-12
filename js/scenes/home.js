@@ -7,15 +7,42 @@ import { NEEDS, MOOD_LINES } from '../pet.js';
 import { speak } from '../speech.js';
 import { sfx } from '../sfx.js';
 import { pick } from '../util.js';
+import { SKILLS, stars, petLevel } from '../progress.js';
 import { withArticle } from '../words-en.js';
 
 const NEED_ICON = { full: '🍙', fun: '🎾', clean: '🫧' };
 const needFace = v => v >= 70 ? '😄' : v >= 40 ? '🙂' : '😟';
 const needWord = (k, v) => v >= 40 ? NEEDS[k].word[0] : NEEDS[k].lowWord;
 
-export function homeScene(root, _a, { go, refresh }) {
-  const S = core.S, p = core.pet();
+export const COLS = 8, ROWS = 6, WALL_ROWS = 4;
+/** Draw a room (walls, floor, placed furniture). Used by Home and by "Where is it?". */
+export function roomView(rm, { onCell, onItem, grid = false } = {}) {
+  const wall = C.items[rm.wall]?.css || C.items['peach wallpaper'].css;
+  const floor = C.items[rm.floor]?.css || C.items['wood floor'].css;
+  const box = el('div.room', el('div.wall', { style: { background: wall } }), el('div.floor', { style: { background: floor } }));
+  rm.items.forEach((p, i) => {
+    const it = C.items[p.id]; if (!it) return;
+    box.append(el(`div.furni${onItem ? '.editable' : ''}`, { style: { left: p.x / COLS * 100 + '%', top: p.y / ROWS * 100 + '%', width: (it.w || 1) / COLS * 100 + '%', height: 100 / ROWS + '%' },
+      title: it.name, onclick: onItem ? () => onItem(i, p) : null }, it.art ? el('img', { src: it.art, alt: it.name }) : it.pic));
+  });
+  if (grid) for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++)
+    box.append(el(`button.cell${y >= WALL_ROWS ? '.fl' : ''}`, { style: { left: x / COLS * 100 + '%', top: y / ROWS * 100 + '%', width: 100 / COLS + '%', height: 100 / ROWS + '%' }, onclick: () => onCell(x, y) }));
+  return box;
+}
+export function canPlace(rm, it, x, y, ignore = -1) {
+  const w = it.w || 1;
+  if (x + w > COLS) return false;
+  if (it.place === 'wall' ? y >= WALL_ROWS : y < WALL_ROWS - 1) return false;
+  return !rm.items.some((p, i) => i !== ignore && p.y === y && x < p.x + (C.items[p.id]?.w || 1) && p.x < x + w);
+}
+
+export function homeScene(root, args, { go, refresh }) {
+  const S = core.S;
+  if (args[0] === 'decorate') return decorateScene(root, { go, refresh });
+  const p = core.pet();
   checkBirthday(p);
+  if (S.trips.current && core.tripBack()) setTimeout(() => toast(`${S.pets[S.trips.current.pet]?.name} is back! Go to the Sky Port.`, 'たびから かえってきたよ！スカイポートへ'), 400);
+  const away = core.petAway();
   let petDiv, bubble;
   const say = (forceMood) => {
     const m = forceMood || core.mood();
@@ -25,15 +52,23 @@ export function homeScene(root, _a, { go, refresh }) {
     return en;
   };
   const draw = () => {
-    petDiv = renderPet({ species: p.species, color: p.color, mood: core.mood(), size: 300 });
+    petDiv = renderPet({ species: p.species, color: p.color, mood: core.mood(), size: 280, wear: p.wear });
     petDiv.addEventListener('click', () => { sfx('pop'); petDiv.classList.remove('boing'); void petDiv.offsetWidth; petDiv.classList.add('boing'); speak(say()); });
     bubble = el('div.bubble.pet-bubble');
     const talks = core.talksLeft();
-    root.replaceChildren(el('section.home',
-      el('div.room', el('div.wall'), el('div.floor'), el('div.window'), el('div.rug'),
-        el('div.pet-spot', bubble, petDiv)),
+    const roomIds = Object.keys(S.rooms.list);
+    const level = petLevel(p);
+    const roomBox = roomView(core.room());
+    roomBox.append(el('div.rug'), away ? el('div.pet-spot', el('div.bubble', t(`${p.name} is in ${S.trips.current.country}! ✈️`, 'りょこうちゅう'), el('small', 'Back soon!'))) : el('div.pet-spot', bubble, petDiv));
+    if (roomIds.length > 1) roomBox.append(el('div.room-tabs', roomIds.map(id => el(`button.chip.small${S.rooms.active === id ? '.on' : ''}`, { onclick: () => { S.rooms.active = id; core.save(); draw(); } }, S.rooms.list[id].name))));
+    if (S.pets.length > 1 || core.petSlots() > S.pets.length) roomBox.append(el('div.pet-tabs',
+      S.pets.map((q, i) => el(`button.pet-tab${i === S.activePet ? '.on' : ''}`, { onclick: () => { core.switchPet(i); refresh(); draw(); }, title: q.name },
+        renderPet({ species: q.species, color: q.color, mood: 'happy', size: 44, still: true }), el('span', q.name))),
+      core.petSlots() > S.pets.length ? el('button.pet-tab.add', { onclick: () => go('adopt') }, el('span.plus', '+'), t('Adopt', 'むかえる')) : null));
+    root.replaceChildren(el('section.home', roomBox,
       el('aside.home-side',
         el('h1.pet-title', p.name, el('small', ` the ${C.species[p.species].name}`)),
+        el('button.level-chip', { onclick: () => go('card') }, t(`Level ${level}`, `レベル ${level}`), el('span', Object.keys(SKILLS).map(k => `${SKILLS[k].icon}${stars(p.xp?.[k])}`).join(' '))),
         el('div.need-list', Object.keys(NEEDS).map(k => el('div.need-row',
           el('span.need-ic', NEED_ICON[k]), t(needWord(k, p.needs[k]), NEEDS[k].word[1]), el('span.need-face', needFace(p.needs[k])),
           el('span.need-bar', el('i', { style: { width: p.needs[k] + '%' } }))))),
@@ -42,10 +77,14 @@ export function homeScene(root, _a, { go, refresh }) {
           careBtn('🎾', 'Play', 'あそぶ', () => playMenu(redraw)),
           careBtn('🛁', 'Bath', 'おふろ', () => { core.bath(); sfx('good'); redraw(); bubbles(); speak("I'm clean! Thank you!"); }),
           careBtn('💬', 'Talk', `おはなし（あと${talks}）`, () => talks ? go('play/pettalk') : toast("Let's talk again tomorrow!", 'またあした おはなししよう！'), talks ? '' : 'dim'),
+          careBtn('👕', 'Wardrobe', 'きがえ', () => go('wardrobe')),
+          careBtn('🛋️', 'Decorate', 'もようがえ', () => go('home/decorate')),
+          careBtn('🪪', 'Pet Card', 'ペットカード', () => go('card')),
+          careBtn('🔎', 'Where is it?', 'どこ？', () => go('play/whereis')),
           careBtn('🎒', 'Bag', 'かばん', () => go('bag')),
         )),
     ));
-    say();
+    if (!away) say();
   };
   const redraw = () => { refresh(); draw(); };
   const bubbles = () => {
@@ -54,6 +93,51 @@ export function homeScene(root, _a, { go, refresh }) {
   };
   draw();
 }
+
+function decorateScene(root, { go }) {
+  const S = core.S;
+  let chosen = null, moving = -1;
+  const draw = () => {
+    const rm = core.room();
+    const box = roomView(rm, {
+      grid: !!chosen || moving >= 0,
+      onItem: (i, p) => { if (chosen) return; moving = i; draw(); },
+      onCell: (x, y) => {
+        if (moving >= 0) {
+          const p = rm.items[moving];
+          if (canPlace(rm, C.items[p.id], x, y, moving)) { p.x = x; p.y = y; core.save(); sfx('pop'); } else { sfx('bad'); toast(placeHint(C.items[p.id]), ''); }
+          moving = -1; draw(); return;
+        }
+        const it = C.items[chosen];
+        if (!canPlace(rm, it, x, y)) { sfx('bad'); toast(placeHint(it), it.place === 'wall' ? 'かべに おいてね' : 'ゆかに おいてね'); return; }
+        core.placeItem(chosen, x, y); sfx('pop');
+        if (!S.closet[chosen]) chosen = null;
+        draw();
+      },
+    });
+    const ids = Object.keys(S.closet).filter(id => ['furniture', 'wallpaper', 'flooring'].includes(C.items[id]?.kind));
+    const covers = Object.keys(C.items).filter(id => ['wallpaper', 'flooring'].includes(C.items[id].kind) && C.items[id].price === 0 && !C.items[id].reward);
+    root.replaceChildren(el('section.home.decorating', box,
+      el('aside.home-side',
+        el('h2', t('Decorate', 'もようがえ')),
+        el('p.small', moving >= 0 ? t('Tap a square to move it there.', 'うごかす ばしょを タップ') :
+          chosen ? t(`Tap a square to put the ${C.items[chosen].name} there.`, 'おく ばしょを タップしてね') : t('Choose something to put in your room. Tap things in the room to move them.', 'へやに おく ものを えらんでね')),
+        moving >= 0 ? el('div.row', button('Put it away', 'しまう', () => { core.pickUp(moving); moving = -1; draw(); }, 'alt'), button('Cancel', 'やめる', () => { moving = -1; draw(); }, 'alt')) : null,
+        el('div.palette', [...ids, ...covers.filter(c => !ids.includes(c))].map(id => {
+          const it = C.items[id];
+          const isCover = it.kind !== 'furniture';
+          return el(`button.pal${chosen === id ? '.on' : ''}`, { title: it.name, onclick: () => {
+            if (isCover) { core.setCover(id); sfx('pop'); draw(); return; }
+            chosen = chosen === id ? null : id; moving = -1; draw();
+          } }, isCover ? el('span.swatchbox', { style: { background: it.css } }) : el('span.pal-pic', it.pic), el('small', it.name), S.closet[id] > 1 ? el('span.count', '×' + S.closet[id]) : null);
+        })),
+        ids.length ? null : el('p.small', t('Buy furniture at the Furniture Shop on Market Street.', 'かぐは しょうてんがいの かぐやで かえるよ。')),
+        button('Done', 'おわり', () => go('home'), 'big'))));
+  };
+  draw();
+}
+const placeHint = it => it.place === 'wall' ? `The ${it.name} goes on the wall.` : `The ${it.name} goes on the floor.`;
+
 function careBtn(icon, en, ja, fn, cls = '') { return el(`button.care-btn${cls ? '.' + cls : ''}`, { onclick: () => { sfx('tap'); fn(); } }, el('span.care-ic', icon), t(en, ja)); }
 
 function itemPicker(kind, title, onPick) {

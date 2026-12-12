@@ -1,40 +1,1291 @@
 {
-  "_help": "Shop items. Every item name is a textbook word. kind food: single use, raises full. kind toy: reusable, raises fun. pic is a placeholder emoji until item art exists (set art to an image path to use a picture instead).",
-  "items": {
-    "apple":          { "name": "apple",          "ja": "りんご",       "kind": "food", "price": 6,  "full": 12, "pic": "🍎" },
-    "banana":         { "name": "banana",         "ja": "バナナ",       "kind": "food", "price": 6,  "full": 12, "pic": "🍌" },
-    "milk":           { "name": "milk",           "ja": "ぎゅうにゅう", "kind": "food", "price": 5,  "full": 8,  "pic": "🥛" },
-    "juice":          { "name": "juice",          "ja": "ジュース",     "kind": "food", "price": 8,  "full": 10, "fun": 3, "pic": "🧃" },
-    "bread":          { "name": "bread",          "ja": "パン",         "kind": "food", "price": 8,  "full": 15, "pic": "🍞" },
-    "rice ball":      { "name": "rice ball",      "ja": "おにぎり",     "kind": "food", "price": 10, "full": 20, "pic": "🍙" },
-    "sandwich":       { "name": "sandwich",       "ja": "サンドイッチ", "kind": "food", "price": 15, "full": 25, "pic": "🥪" },
-    "omelet":         { "name": "omelet",         "ja": "オムレツ",     "kind": "food", "price": 15, "full": 25, "pic": "🍳" },
-    "salad":          { "name": "salad",          "ja": "サラダ",       "kind": "food", "price": 12, "full": 18, "clean": 3, "pic": "🥗" },
-    "soup":           { "name": "soup",           "ja": "スープ",       "kind": "food", "price": 12, "full": 20, "pic": "🍲" },
-    "pancake":        { "name": "pancake",        "ja": "パンケーキ",   "kind": "food", "price": 20, "full": 30, "fun": 5, "pic": "🥞" },
-    "hamburger":      { "name": "hamburger",      "ja": "ハンバーガー", "kind": "food", "price": 25, "full": 35, "pic": "🍔" },
-    "spaghetti":      { "name": "spaghetti",      "ja": "スパゲッティ", "kind": "food", "price": 25, "full": 35, "pic": "🍝" },
-    "curry and rice": { "name": "curry and rice", "ja": "カレーライス", "kind": "food", "price": 30, "full": 40, "pic": "🍛" },
-    "ramen":          { "name": "ramen",          "ja": "ラーメン",     "kind": "food", "price": 30, "full": 40, "pic": "🍜" },
-    "pizza":          { "name": "pizza",          "ja": "ピザ",         "kind": "food", "price": 30, "full": 40, "fun": 5, "pic": "🍕" },
-    "sushi":          { "name": "sushi",          "ja": "すし",         "kind": "food", "price": 35, "full": 40, "pic": "🍣" },
-    "cake":           { "name": "cake",           "ja": "ケーキ",       "kind": "food", "price": 40, "full": 30, "fun": 15, "pic": "🍰" },
-    "ice cream":      { "name": "ice cream",      "ja": "アイスクリーム", "kind": "food", "price": 25, "full": 15, "fun": 12, "pic": "🍨" },
-    "rice":           { "name": "rice",           "ja": "ごはん",       "kind": "food", "price": 0,  "full": 15, "pic": "🍚", "kitchenOnly": true },
-
-    "ball":           { "name": "ball",           "ja": "ボール",       "kind": "toy", "price": 40,  "fun": 25, "pic": "⚽" },
-    "yo-yo":          { "name": "yo-yo",          "ja": "ヨーヨー",     "kind": "toy", "price": 50,  "fun": 25, "pic": "🪀" },
-    "jump rope":      { "name": "jump rope",      "ja": "なわとび",     "kind": "toy", "price": 60,  "fun": 30, "pic": "🪢" },
-    "comic book":     { "name": "comic book",     "ja": "まんが",       "kind": "toy", "price": 80,  "fun": 30, "pic": "📚" },
-    "puzzle":         { "name": "puzzle",         "ja": "パズル",       "kind": "toy", "price": 90,  "fun": 35, "pic": "🧩" },
-    "kite":           { "name": "kite",           "ja": "たこ",         "kind": "toy", "price": 120, "fun": 35, "pic": "🪁" },
-    "teddy bear":     { "name": "teddy bear",     "ja": "くまのぬいぐるみ", "kind": "toy", "price": 150, "fun": 40, "pic": "🧸" },
-    "drum":           { "name": "drum",           "ja": "たいこ",       "kind": "toy", "price": 200, "fun": 45, "pic": "🥁" },
-    "guitar":         { "name": "guitar",         "ja": "ギター",       "kind": "toy", "price": 300, "fun": 50, "pic": "🎸" },
-    "robot":          { "name": "robot",          "ja": "ロボット",     "kind": "toy", "price": 350, "fun": 50, "pic": "🤖" }
+ "_help": "Shop items. Every item name is a textbook word. kind food: single use, raises full. kind toy: reusable, raises fun. pic is a placeholder emoji until item art exists (set art to an image path to use a picture instead). kind wear: worn on a slot (hat, face, neck, body, held, effect). kind furniture: placed in a room (place floor or wall, w cells wide). wallpaper/flooring: room covers (css). room: unlocks a room. brush: paints the pet a special colour. reward: true means it cannot be bought.",
+ "items": {
+  "apple": {
+   "name": "apple",
+   "ja": "りんご",
+   "kind": "food",
+   "price": 6,
+   "full": 12,
+   "pic": "🍎"
   },
-  "shops": {
-    "food": { "name": "Food Shop", "ja": "たべもの や", "keeper": "Mr. Bun", "stock": ["apple","banana","milk","juice","bread","rice ball","sandwich","omelet","salad","soup","pancake","hamburger","spaghetti","curry and rice","ramen","pizza","sushi","cake","ice cream"], "daily": 9 },
-    "toy":  { "name": "Toy Shop",  "ja": "おもちゃ や", "keeper": "Ms. Pop", "stock": ["ball","yo-yo","jump rope","comic book","puzzle","kite","teddy bear","drum","guitar","robot"], "daily": 6 }
+  "banana": {
+   "name": "banana",
+   "ja": "バナナ",
+   "kind": "food",
+   "price": 6,
+   "full": 12,
+   "pic": "🍌"
+  },
+  "milk": {
+   "name": "milk",
+   "ja": "ぎゅうにゅう",
+   "kind": "food",
+   "price": 5,
+   "full": 8,
+   "pic": "🥛"
+  },
+  "juice": {
+   "name": "juice",
+   "ja": "ジュース",
+   "kind": "food",
+   "price": 8,
+   "full": 10,
+   "fun": 3,
+   "pic": "🧃"
+  },
+  "bread": {
+   "name": "bread",
+   "ja": "パン",
+   "kind": "food",
+   "price": 8,
+   "full": 15,
+   "pic": "🍞"
+  },
+  "rice ball": {
+   "name": "rice ball",
+   "ja": "おにぎり",
+   "kind": "food",
+   "price": 10,
+   "full": 20,
+   "pic": "🍙"
+  },
+  "sandwich": {
+   "name": "sandwich",
+   "ja": "サンドイッチ",
+   "kind": "food",
+   "price": 15,
+   "full": 25,
+   "pic": "🥪"
+  },
+  "omelet": {
+   "name": "omelet",
+   "ja": "オムレツ",
+   "kind": "food",
+   "price": 15,
+   "full": 25,
+   "pic": "🍳"
+  },
+  "salad": {
+   "name": "salad",
+   "ja": "サラダ",
+   "kind": "food",
+   "price": 12,
+   "full": 18,
+   "clean": 3,
+   "pic": "🥗"
+  },
+  "soup": {
+   "name": "soup",
+   "ja": "スープ",
+   "kind": "food",
+   "price": 12,
+   "full": 20,
+   "pic": "🍲"
+  },
+  "pancake": {
+   "name": "pancake",
+   "ja": "パンケーキ",
+   "kind": "food",
+   "price": 20,
+   "full": 30,
+   "fun": 5,
+   "pic": "🥞"
+  },
+  "hamburger": {
+   "name": "hamburger",
+   "ja": "ハンバーガー",
+   "kind": "food",
+   "price": 25,
+   "full": 35,
+   "pic": "🍔"
+  },
+  "spaghetti": {
+   "name": "spaghetti",
+   "ja": "スパゲッティ",
+   "kind": "food",
+   "price": 25,
+   "full": 35,
+   "pic": "🍝"
+  },
+  "curry and rice": {
+   "name": "curry and rice",
+   "ja": "カレーライス",
+   "kind": "food",
+   "price": 30,
+   "full": 40,
+   "pic": "🍛"
+  },
+  "ramen": {
+   "name": "ramen",
+   "ja": "ラーメン",
+   "kind": "food",
+   "price": 30,
+   "full": 40,
+   "pic": "🍜"
+  },
+  "pizza": {
+   "name": "pizza",
+   "ja": "ピザ",
+   "kind": "food",
+   "price": 30,
+   "full": 40,
+   "fun": 5,
+   "pic": "🍕"
+  },
+  "sushi": {
+   "name": "sushi",
+   "ja": "すし",
+   "kind": "food",
+   "price": 35,
+   "full": 40,
+   "pic": "🍣"
+  },
+  "cake": {
+   "name": "cake",
+   "ja": "ケーキ",
+   "kind": "food",
+   "price": 40,
+   "full": 30,
+   "fun": 15,
+   "pic": "🍰"
+  },
+  "ice cream": {
+   "name": "ice cream",
+   "ja": "アイスクリーム",
+   "kind": "food",
+   "price": 25,
+   "full": 15,
+   "fun": 12,
+   "pic": "🍨"
+  },
+  "rice": {
+   "name": "rice",
+   "ja": "ごはん",
+   "kind": "food",
+   "price": 0,
+   "full": 15,
+   "pic": "🍚",
+   "kitchenOnly": true
+  },
+  "ball": {
+   "name": "ball",
+   "ja": "ボール",
+   "kind": "toy",
+   "price": 40,
+   "fun": 25,
+   "pic": "⚽"
+  },
+  "yo-yo": {
+   "name": "yo-yo",
+   "ja": "ヨーヨー",
+   "kind": "toy",
+   "price": 50,
+   "fun": 25,
+   "pic": "🪀"
+  },
+  "jump rope": {
+   "name": "jump rope",
+   "ja": "なわとび",
+   "kind": "toy",
+   "price": 60,
+   "fun": 30,
+   "pic": "🪢"
+  },
+  "comic book": {
+   "name": "comic book",
+   "ja": "まんが",
+   "kind": "toy",
+   "price": 80,
+   "fun": 30,
+   "pic": "📚"
+  },
+  "puzzle": {
+   "name": "puzzle",
+   "ja": "パズル",
+   "kind": "toy",
+   "price": 90,
+   "fun": 35,
+   "pic": "🧩"
+  },
+  "kite": {
+   "name": "kite",
+   "ja": "たこ",
+   "kind": "toy",
+   "price": 120,
+   "fun": 35,
+   "pic": "🪁"
+  },
+  "teddy bear": {
+   "name": "teddy bear",
+   "ja": "くまのぬいぐるみ",
+   "kind": "toy",
+   "price": 150,
+   "fun": 40,
+   "pic": "🧸"
+  },
+  "drum": {
+   "name": "drum",
+   "ja": "たいこ",
+   "kind": "toy",
+   "price": 200,
+   "fun": 45,
+   "pic": "🥁"
+  },
+  "guitar": {
+   "name": "guitar",
+   "ja": "ギター",
+   "kind": "toy",
+   "price": 300,
+   "fun": 50,
+   "pic": "🎸"
+  },
+  "robot": {
+   "name": "robot",
+   "ja": "ロボット",
+   "kind": "toy",
+   "price": 350,
+   "fun": 50,
+   "pic": "🤖"
+  },
+  "red cap": {
+   "name": "red cap",
+   "ja": "あかい ぼうし",
+   "kind": "wear",
+   "slot": "hat",
+   "price": 150,
+   "pic": "🧢"
+  },
+  "straw hat": {
+   "name": "straw hat",
+   "ja": "むぎわらぼうし",
+   "kind": "wear",
+   "slot": "hat",
+   "price": 200,
+   "pic": "👒"
+  },
+  "top hat": {
+   "name": "top hat",
+   "ja": "シルクハット",
+   "kind": "wear",
+   "slot": "hat",
+   "price": 400,
+   "pic": "🎩"
+  },
+  "helmet": {
+   "name": "helmet",
+   "ja": "ヘルメット",
+   "kind": "wear",
+   "slot": "hat",
+   "price": 300,
+   "pic": "⛑️"
+  },
+  "crown": {
+   "name": "crown",
+   "ja": "おうかん",
+   "kind": "wear",
+   "slot": "hat",
+   "price": 600,
+   "pic": "👑"
+  },
+  "glasses": {
+   "name": "glasses",
+   "ja": "めがね",
+   "kind": "wear",
+   "slot": "face",
+   "price": 180,
+   "pic": "👓"
+  },
+  "sunglasses": {
+   "name": "sunglasses",
+   "ja": "サングラス",
+   "kind": "wear",
+   "slot": "face",
+   "price": 250,
+   "pic": "🕶️"
+  },
+  "goggles": {
+   "name": "goggles",
+   "ja": "ゴーグル",
+   "kind": "wear",
+   "slot": "face",
+   "price": 220,
+   "pic": "🥽"
+  },
+  "ribbon": {
+   "name": "ribbon",
+   "ja": "リボン",
+   "kind": "wear",
+   "slot": "neck",
+   "price": 150,
+   "pic": "🎀"
+  },
+  "scarf": {
+   "name": "scarf",
+   "ja": "マフラー",
+   "kind": "wear",
+   "slot": "neck",
+   "price": 200,
+   "pic": "🧣"
+  },
+  "necklace": {
+   "name": "necklace",
+   "ja": "ネックレス",
+   "kind": "wear",
+   "slot": "neck",
+   "price": 350,
+   "pic": "📿"
+  },
+  "T-shirt": {
+   "name": "T-shirt",
+   "ja": "Tシャツ",
+   "kind": "wear",
+   "slot": "body",
+   "price": 200,
+   "pic": "👕"
+  },
+  "coat": {
+   "name": "coat",
+   "ja": "コート",
+   "kind": "wear",
+   "slot": "body",
+   "price": 300,
+   "pic": "🧥"
+  },
+  "dress": {
+   "name": "dress",
+   "ja": "ドレス",
+   "kind": "wear",
+   "slot": "body",
+   "price": 400,
+   "pic": "👗"
+  },
+  "kimono": {
+   "name": "kimono",
+   "ja": "きもの",
+   "kind": "wear",
+   "slot": "body",
+   "price": 500,
+   "pic": "👘"
+  },
+  "umbrella": {
+   "name": "umbrella",
+   "ja": "かさ",
+   "kind": "wear",
+   "slot": "held",
+   "price": 180,
+   "pic": "☂️"
+  },
+  "flower": {
+   "name": "flower",
+   "ja": "はな",
+   "kind": "wear",
+   "slot": "held",
+   "price": 150,
+   "pic": "🌷"
+  },
+  "balloon": {
+   "name": "balloon",
+   "ja": "ふうせん",
+   "kind": "wear",
+   "slot": "held",
+   "price": 160,
+   "pic": "🎈"
+  },
+  "magic wand": {
+   "name": "magic wand",
+   "ja": "まほうのつえ",
+   "kind": "wear",
+   "slot": "held",
+   "price": 450,
+   "pic": "🪄"
+  },
+  "sparkles": {
+   "name": "sparkles",
+   "ja": "キラキラ",
+   "kind": "wear",
+   "slot": "effect",
+   "price": 500,
+   "pic": "✨"
+  },
+  "hearts": {
+   "name": "hearts",
+   "ja": "ハート",
+   "kind": "wear",
+   "slot": "effect",
+   "price": 450,
+   "pic": "💕"
+  },
+  "stars": {
+   "name": "stars",
+   "ja": "ほし",
+   "kind": "wear",
+   "slot": "effect",
+   "price": 550,
+   "pic": "🌟"
+  },
+  "gold medal": {
+   "name": "gold medal",
+   "ja": "きんメダル",
+   "kind": "wear",
+   "slot": "neck",
+   "price": 0,
+   "pic": "🏅",
+   "reward": true
+  },
+  "graduation cap": {
+   "name": "graduation cap",
+   "ja": "そつぎょうぼうし",
+   "kind": "wear",
+   "slot": "hat",
+   "price": 300,
+   "pic": "🎓",
+   "reward": true,
+   "event": "graduation"
+  },
+  "santa hat": {
+   "name": "santa hat",
+   "ja": "サンタのぼうし",
+   "kind": "wear",
+   "slot": "hat",
+   "price": 300,
+   "pic": "🎅",
+   "reward": true,
+   "event": "christmas"
+  },
+  "pumpkin mask": {
+   "name": "pumpkin mask",
+   "ja": "かぼちゃのおめん",
+   "kind": "wear",
+   "slot": "face",
+   "price": 300,
+   "pic": "🎃",
+   "reward": true,
+   "event": "halloween"
+  },
+  "baker hat": {
+   "name": "baker hat",
+   "ja": "パンやの ぼうし",
+   "kind": "wear",
+   "slot": "hat",
+   "price": 0,
+   "pic": "🍞",
+   "reward": true
+  },
+  "mail bag": {
+   "name": "mail bag",
+   "ja": "ゆうびんかばん",
+   "kind": "wear",
+   "slot": "held",
+   "price": 0,
+   "pic": "📬",
+   "reward": true
+  },
+  "flower crown": {
+   "name": "flower crown",
+   "ja": "はなかんむり",
+   "kind": "wear",
+   "slot": "hat",
+   "price": 0,
+   "pic": "💐",
+   "reward": true
+  },
+  "detective glasses": {
+   "name": "detective glasses",
+   "ja": "たんていメガネ",
+   "kind": "wear",
+   "slot": "face",
+   "price": 0,
+   "pic": "🔍",
+   "reward": true
+  },
+  "bed": {
+   "name": "bed",
+   "ja": "ベッド",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 2,
+   "h": 1,
+   "price": 300,
+   "pic": "🛏️"
+  },
+  "chair": {
+   "name": "chair",
+   "ja": "いす",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 60,
+   "pic": "🪑"
+  },
+  "sofa": {
+   "name": "sofa",
+   "ja": "ソファ",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 2,
+   "h": 1,
+   "price": 400,
+   "pic": "🛋️"
+  },
+  "TV": {
+   "name": "TV",
+   "ja": "テレビ",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 500,
+   "pic": "📺"
+  },
+  "plant": {
+   "name": "plant",
+   "ja": "うえき",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 80,
+   "pic": "🪴"
+  },
+  "bookshelf": {
+   "name": "bookshelf",
+   "ja": "ほんだな",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 250,
+   "pic": "📚"
+  },
+  "piano": {
+   "name": "piano",
+   "ja": "ピアノ",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 2,
+   "h": 1,
+   "price": 800,
+   "pic": "🎹"
+  },
+  "lamp": {
+   "name": "lamp",
+   "ja": "ランプ",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 120,
+   "pic": "🪔"
+  },
+  "cactus": {
+   "name": "cactus",
+   "ja": "サボテン",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 70,
+   "pic": "🌵"
+  },
+  "computer": {
+   "name": "computer",
+   "ja": "コンピューター",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 600,
+   "pic": "💻"
+  },
+  "fish tank": {
+   "name": "fish tank",
+   "ja": "すいそう",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 350,
+   "pic": "🐠"
+  },
+  "drum set": {
+   "name": "drum set",
+   "ja": "ドラム",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 450,
+   "pic": "🥁"
+  },
+  "box": {
+   "name": "box",
+   "ja": "はこ",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 40,
+   "pic": "📦"
+  },
+  "tent": {
+   "name": "tent",
+   "ja": "テント",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 2,
+   "h": 1,
+   "price": 500,
+   "pic": "⛺"
+  },
+  "globe": {
+   "name": "globe",
+   "ja": "ちきゅうぎ",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 200,
+   "pic": "🌐"
+  },
+  "picture": {
+   "name": "picture",
+   "ja": "え",
+   "kind": "furniture",
+   "place": "wall",
+   "w": 1,
+   "h": 1,
+   "price": 100,
+   "pic": "🖼️"
+  },
+  "clock": {
+   "name": "clock",
+   "ja": "とけい",
+   "kind": "furniture",
+   "place": "wall",
+   "w": 1,
+   "h": 1,
+   "price": 150,
+   "pic": "🕰️"
+  },
+  "mirror": {
+   "name": "mirror",
+   "ja": "かがみ",
+   "kind": "furniture",
+   "place": "wall",
+   "w": 1,
+   "h": 1,
+   "price": 180,
+   "pic": "🪞"
+  },
+  "calendar": {
+   "name": "calendar",
+   "ja": "カレンダー",
+   "kind": "furniture",
+   "place": "wall",
+   "w": 1,
+   "h": 1,
+   "price": 90,
+   "pic": "📅"
+  },
+  "flag": {
+   "name": "flag",
+   "ja": "はた",
+   "kind": "furniture",
+   "place": "wall",
+   "w": 1,
+   "h": 1,
+   "price": 120,
+   "pic": "🎌"
+  },
+  "lantern": {
+   "name": "lantern",
+   "ja": "ちょうちん",
+   "kind": "furniture",
+   "place": "wall",
+   "w": 1,
+   "h": 1,
+   "price": 160,
+   "pic": "🏮"
+  },
+  "golden trophy": {
+   "name": "golden trophy",
+   "ja": "きんのトロフィー",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 0,
+   "pic": "🏆",
+   "reward": true
+  },
+  "rainbow": {
+   "name": "rainbow",
+   "ja": "にじ",
+   "kind": "furniture",
+   "place": "wall",
+   "w": 1,
+   "h": 1,
+   "price": 0,
+   "pic": "🌈",
+   "reward": true
+  },
+  "rocket": {
+   "name": "rocket",
+   "ja": "ロケット",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 0,
+   "pic": "🚀",
+   "reward": true
+  },
+  "castle model": {
+   "name": "castle model",
+   "ja": "おしろのもけい",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 0,
+   "pic": "🏯",
+   "reward": true
+  },
+  "Christmas tree": {
+   "name": "Christmas tree",
+   "ja": "クリスマスツリー",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 400,
+   "pic": "🎄",
+   "reward": true,
+   "event": "christmas"
+  },
+  "kadomatsu": {
+   "name": "kadomatsu",
+   "ja": "かどまつ",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 300,
+   "pic": "🎍",
+   "reward": true,
+   "event": "newyear"
+  },
+  "jack-o-lantern": {
+   "name": "jack-o-lantern",
+   "ja": "ジャックオーランタン",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 250,
+   "pic": "🎃",
+   "reward": true,
+   "event": "halloween"
+  },
+  "snowman": {
+   "name": "snowman",
+   "ja": "ゆきだるま",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 250,
+   "pic": "⛄",
+   "reward": true,
+   "event": "christmas"
+  },
+  "wind chime": {
+   "name": "wind chime",
+   "ja": "ふうりん",
+   "kind": "furniture",
+   "place": "wall",
+   "w": 1,
+   "h": 1,
+   "price": 200,
+   "pic": "🎐",
+   "reward": true,
+   "event": "summer"
+  },
+  "carp streamer": {
+   "name": "carp streamer",
+   "ja": "こいのぼり",
+   "kind": "furniture",
+   "place": "wall",
+   "w": 1,
+   "h": 1,
+   "price": 300,
+   "pic": "🎏",
+   "reward": true,
+   "event": "childrensday"
+  },
+  "moon": {
+   "name": "moon",
+   "ja": "おつきさま",
+   "kind": "furniture",
+   "place": "wall",
+   "w": 1,
+   "h": 1,
+   "price": 0,
+   "pic": "🌕",
+   "reward": true
+  },
+  "teddy statue": {
+   "name": "teddy statue",
+   "ja": "じゆうのめがみ",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 0,
+   "pic": "🗽",
+   "reward": true
+  },
+  "pyramid": {
+   "name": "pyramid",
+   "ja": "ピラミッド",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 0,
+   "pic": "🔺",
+   "reward": true
+  },
+  "koala plush": {
+   "name": "koala plush",
+   "ja": "コアラのぬいぐるみ",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 0,
+   "pic": "🐨",
+   "reward": true
+  },
+  "panda plush": {
+   "name": "panda plush",
+   "ja": "パンダのぬいぐるみ",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 0,
+   "pic": "🐼",
+   "reward": true
+  },
+  "parrot": {
+   "name": "parrot",
+   "ja": "オウム",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 0,
+   "pic": "🦜",
+   "reward": true
+  },
+  "eiffel tower": {
+   "name": "eiffel tower",
+   "ja": "エッフェルとう",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 0,
+   "pic": "🗼",
+   "reward": true
+  },
+  "kangaroo plush": {
+   "name": "kangaroo plush",
+   "ja": "カンガルーのぬいぐるみ",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 0,
+   "pic": "🦘",
+   "reward": true
+  },
+  "soccer ball": {
+   "name": "soccer ball",
+   "ja": "サッカーボール",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 0,
+   "pic": "⚽",
+   "reward": true
+  },
+  "tea set": {
+   "name": "tea set",
+   "ja": "ティーセット",
+   "kind": "furniture",
+   "place": "floor",
+   "w": 1,
+   "h": 1,
+   "price": 0,
+   "pic": "🫖",
+   "reward": true
+  },
+  "maple leaf": {
+   "name": "maple leaf",
+   "ja": "もみじ",
+   "kind": "furniture",
+   "place": "wall",
+   "w": 1,
+   "h": 1,
+   "price": 0,
+   "pic": "🍁",
+   "reward": true
+  },
+  "star lamp": {
+   "name": "star lamp",
+   "ja": "ほしのランプ",
+   "kind": "furniture",
+   "place": "wall",
+   "w": 1,
+   "h": 1,
+   "price": 0,
+   "pic": "💫",
+   "reward": true
+  },
+  "peach wallpaper": {
+   "name": "peach wallpaper",
+   "ja": "ピーチのかべがみ",
+   "kind": "wallpaper",
+   "css": "repeating-linear-gradient(90deg,#ffe8d6 0 40px,#ffdfc8 40px 80px)",
+   "price": 0,
+   "pic": "🧱"
+  },
+  "mint wallpaper": {
+   "name": "mint wallpaper",
+   "ja": "ミントのかべがみ",
+   "kind": "wallpaper",
+   "css": "repeating-linear-gradient(90deg,#dff7ec 0 40px,#cfeee0 40px 80px)",
+   "price": 150,
+   "pic": "🧱"
+  },
+  "sky wallpaper": {
+   "name": "sky wallpaper",
+   "ja": "そらのかべがみ",
+   "kind": "wallpaper",
+   "css": "linear-gradient(#a9dcff,#e6f6ff)",
+   "price": 150,
+   "pic": "🧱"
+  },
+  "star wallpaper": {
+   "name": "star wallpaper",
+   "ja": "ほしのかべがみ",
+   "kind": "wallpaper",
+   "css": "radial-gradient(circle at 20% 30%,#fff 0 2px,transparent 3px) 0 0/60px 60px,radial-gradient(circle at 70% 70%,#ffe36b 0 2px,transparent 3px) 0 0/80px 80px,#2d2a5e",
+   "price": 300,
+   "pic": "🧱"
+  },
+  "sakura wallpaper": {
+   "name": "sakura wallpaper",
+   "ja": "さくらのかべがみ",
+   "kind": "wallpaper",
+   "css": "radial-gradient(circle,#ffb7cf 0 6px,transparent 7px) 0 0/50px 50px,#fff0f5",
+   "price": 300,
+   "pic": "🧱"
+  },
+  "stripe wallpaper": {
+   "name": "stripe wallpaper",
+   "ja": "しまのかべがみ",
+   "kind": "wallpaper",
+   "css": "repeating-linear-gradient(45deg,#fff6c9 0 20px,#ffe9a0 20px 40px)",
+   "price": 200,
+   "pic": "🧱"
+  },
+  "wood floor": {
+   "name": "wood floor",
+   "ja": "きのゆか",
+   "kind": "flooring",
+   "css": "repeating-linear-gradient(90deg,#d9a877 0 90px,#cf9d6c 90px 92px)",
+   "price": 0,
+   "pic": "🟫"
+  },
+  "tatami floor": {
+   "name": "tatami floor",
+   "ja": "たたみ",
+   "kind": "flooring",
+   "css": "repeating-linear-gradient(90deg,#d6d38f 0 120px,#5f7f3a 120px 124px)",
+   "price": 250,
+   "pic": "🟫"
+  },
+  "blue carpet": {
+   "name": "blue carpet",
+   "ja": "あおいカーペット",
+   "kind": "flooring",
+   "css": "#7fa7e0",
+   "price": 150,
+   "pic": "🟫"
+  },
+  "grass floor": {
+   "name": "grass floor",
+   "ja": "しばふ",
+   "kind": "flooring",
+   "css": "repeating-linear-gradient(90deg,#8fd16a 0 30px,#86c962 30px 60px)",
+   "price": 200,
+   "pic": "🟫"
+  },
+  "checker floor": {
+   "name": "checker floor",
+   "ja": "チェックのゆか",
+   "kind": "flooring",
+   "css": "conic-gradient(#fff 25%,#e8e2f0 0 50%,#fff 0 75%,#e8e2f0 0) 0 0/60px 60px",
+   "price": 250,
+   "pic": "🟫"
+  },
+  "garden": {
+   "name": "garden",
+   "ja": "にわ",
+   "kind": "room",
+   "price": 2500,
+   "pic": "🌳",
+   "room": {
+    "name": "Garden",
+    "wall": "garden sky",
+    "floor": "grass floor"
+   }
+  },
+  "second room": {
+   "name": "second room",
+   "ja": "2つめのへや",
+   "kind": "room",
+   "price": 4000,
+   "pic": "🚪",
+   "room": {
+    "name": "Second room",
+    "wall": "mint wallpaper",
+    "floor": "wood floor"
+   }
+  },
+  "garden sky": {
+   "name": "garden sky",
+   "ja": "にわのそら",
+   "kind": "wallpaper",
+   "css": "linear-gradient(#9fd8ff,#e8f8ff 80%,#cdeec0 80%)",
+   "price": 0,
+   "pic": "☁️",
+   "reward": true
+  },
+  "sakura brush": {
+   "name": "sakura brush",
+   "ja": "さくらのふで",
+   "kind": "brush",
+   "color": "sakura",
+   "price": 1500,
+   "pic": "🖌️"
+  },
+  "ocean brush": {
+   "name": "ocean brush",
+   "ja": "うみのふで",
+   "kind": "brush",
+   "color": "ocean",
+   "price": 1500,
+   "pic": "🖌️"
+  },
+  "forest brush": {
+   "name": "forest brush",
+   "ja": "もりのふで",
+   "kind": "brush",
+   "color": "forest",
+   "price": 1800,
+   "pic": "🖌️"
+  },
+  "starry brush": {
+   "name": "starry brush",
+   "ja": "ほしぞらのふで",
+   "kind": "brush",
+   "color": "starry",
+   "price": 2500,
+   "pic": "🖌️"
+  },
+  "rainbow brush": {
+   "name": "rainbow brush",
+   "ja": "にじのふで",
+   "kind": "brush",
+   "color": "rainbow",
+   "price": 3000,
+   "pic": "🖌️"
+  },
+  "gold brush": {
+   "name": "gold brush",
+   "ja": "きんのふで",
+   "kind": "brush",
+   "color": "gold",
+   "price": 3000,
+   "pic": "🖌️"
+  },
+  "pumpkin brush": {
+   "name": "pumpkin brush",
+   "ja": "かぼちゃのふで",
+   "kind": "brush",
+   "color": "pumpkin",
+   "price": 2000,
+   "pic": "🖌️",
+   "event": "halloween"
+  },
+  "snow brush": {
+   "name": "snow brush",
+   "ja": "ゆきのふで",
+   "kind": "brush",
+   "color": "snow",
+   "price": 2000,
+   "pic": "🖌️",
+   "event": "christmas"
+  },
+  "adoption certificate": {
+   "name": "adoption certificate",
+   "ja": "ようしえんぐみしょう",
+   "kind": "certificate",
+   "price": 5000,
+   "pic": "📜"
   }
+ },
+ "shops": {
+  "food": {
+   "name": "Food Shop",
+   "ja": "たべもの や",
+   "keeper": "Mr. Bun",
+   "stock": [
+    "apple",
+    "banana",
+    "milk",
+    "juice",
+    "bread",
+    "rice ball",
+    "sandwich",
+    "omelet",
+    "salad",
+    "soup",
+    "pancake",
+    "hamburger",
+    "spaghetti",
+    "curry and rice",
+    "ramen",
+    "pizza",
+    "sushi",
+    "cake",
+    "ice cream"
+   ],
+   "daily": 9
+  },
+  "toy": {
+   "name": "Toy Shop",
+   "ja": "おもちゃ や",
+   "keeper": "Ms. Pop",
+   "stock": [
+    "ball",
+    "yo-yo",
+    "jump rope",
+    "comic book",
+    "puzzle",
+    "kite",
+    "teddy bear",
+    "drum",
+    "guitar",
+    "robot"
+   ],
+   "daily": 6
+  },
+  "clothes": {
+   "name": "Clothes Shop",
+   "ja": "ふく や",
+   "keeper": "Ms. Stitch",
+   "stock": [
+    "red cap",
+    "straw hat",
+    "top hat",
+    "helmet",
+    "crown",
+    "glasses",
+    "sunglasses",
+    "goggles",
+    "ribbon",
+    "scarf",
+    "necklace",
+    "T-shirt",
+    "coat",
+    "dress",
+    "kimono",
+    "umbrella",
+    "flower",
+    "balloon",
+    "magic wand",
+    "sparkles",
+    "hearts",
+    "stars"
+   ],
+   "daily": 10
+  },
+  "furniture": {
+   "name": "Furniture Shop",
+   "ja": "かぐ や",
+   "keeper": "Mr. Oak",
+   "stock": [
+    "bed",
+    "chair",
+    "sofa",
+    "TV",
+    "plant",
+    "bookshelf",
+    "piano",
+    "lamp",
+    "cactus",
+    "computer",
+    "fish tank",
+    "drum set",
+    "box",
+    "tent",
+    "globe",
+    "picture",
+    "clock",
+    "mirror",
+    "calendar",
+    "flag",
+    "lantern",
+    "mint wallpaper",
+    "sky wallpaper",
+    "star wallpaper",
+    "sakura wallpaper",
+    "stripe wallpaper",
+    "tatami floor",
+    "blue carpet",
+    "grass floor",
+    "checker floor",
+    "garden",
+    "second room"
+   ],
+   "daily": 14,
+   "always": [
+    "garden",
+    "second room"
+   ]
+  },
+  "paint": {
+   "name": "Paint Shop",
+   "ja": "ペンキ や",
+   "keeper": "Mx. Hue",
+   "stock": [
+    "sakura brush",
+    "ocean brush",
+    "forest brush",
+    "starry brush",
+    "rainbow brush",
+    "gold brush",
+    "adoption certificate"
+   ],
+   "daily": 7
+  }
+ }
 }

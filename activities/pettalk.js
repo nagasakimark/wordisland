@@ -36,6 +36,7 @@ export function start(ctx) {
     bubble.replaceChildren(sayable(q.reply));
     setTimeout(() => speak(q.reply), 1300);
     S.talk.count++;
+    core.bump('talks'); if (core.mood() === 'sleepy') core.bump('sleepyTalks');
     raise(p, 'fun', 15);
     setTimeout(() => ctx.finish({ activity: 'pettalk', seconds: Math.max(45, (Date.now() - startT) / 1000), answered: 1, correct: tries === 1 && !guess ? 1 : 0.5, guesses: guess, skill: 'sentences', xp: 1 },
       { title: `${p.name} is happy!`, titleJa: `${p.name}は うれしそう！`, lines: [el('span', `"${o.text}"`), t(`Talks left today: ${core.talksLeft()}`, `きょう あと${core.talksLeft()}かい はなせるよ`)] }), 2600);

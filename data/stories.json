@@ -1,0 +1,87 @@
+{
+  "_help": "Story Corner. Each story: unit (opens with that unit), pages (pic + one or two short sentences), and 3 questions (first answer is right).",
+  "stories": [
+    { "id": "pip-new-friend", "title": "Pip's New Friend", "unit": "nh5-u1", "pages": [
+      { "pic": "🐦🏫", "text": "This is Pip. Pip is a little bird." },
+      { "pic": "🐦👋🐰", "text": "\"Hello! My name is Pip. Nice to meet you.\"" },
+      { "pic": "🐰", "text": "\"Hi, Pip! I'm Mochi. I like music.\"" },
+      { "pic": "⚽🐦", "text": "\"I like soccer. What sport do you like?\" \"I like tennis!\"" },
+      { "pic": "🐦🐰🎵", "text": "Pip and Mochi sing a song together. They are good friends now." }],
+      "questions": [
+        { "q": "What is the bird's name?", "a": ["Pip", "Mochi", "Ken"] },
+        { "q": "What does Mochi like?", "a": ["music", "math", "sushi"] },
+        { "q": "What sport does Pip like?", "a": ["soccer", "tennis", "judo"] }] },
+    { "id": "birthday-cake", "title": "The Birthday Cake", "unit": "nh5-u2", "pages": [
+      { "pic": "📅🦊", "text": "Today is April tenth. It's Stellox's birthday!" },
+      { "pic": "🎁🐻", "text": "Bramble says, \"Happy birthday! This is for you.\"" },
+      { "pic": "⌚", "text": "It's a watch! \"Thank you! I wanted a watch.\"" },
+      { "pic": "🎂😋", "text": "Then they eat a big strawberry cake. Yummy!" }],
+      "questions": [
+        { "q": "When is Stellox's birthday?", "a": ["April tenth", "May fifth", "July seventh"] },
+        { "q": "What is the present?", "a": ["a watch", "a bag", "a comic book"] },
+        { "q": "What do they eat?", "a": ["a cake", "a pizza", "ramen"] }] },
+    { "id": "frog-swim", "title": "Puddle Can Swim", "unit": "nh5-u3", "pages": [
+      { "pic": "🐸💧", "text": "Puddle is a frog. Puddle can swim very fast." },
+      { "pic": "🐢", "text": "Pebble the turtle can swim too, but slowly." },
+      { "pic": "🐸🎹", "text": "\"Can you play the piano, Puddle?\" \"No, I can't.\"" },
+      { "pic": "🐢🎹🎶", "text": "Pebble can play the piano! Puddle sings and Pebble plays." }],
+      "questions": [
+        { "q": "Who can swim very fast?", "a": ["Puddle", "Pebble", "Pip"] },
+        { "q": "Can Puddle play the piano?", "a": ["No, he can't.", "Yes, he can.", "Yes, he is."] },
+        { "q": "What does Pebble play?", "a": ["the piano", "the guitar", "soccer"] }] },
+    { "id": "zoo-day", "title": "A Day at the Zoo", "unit": "nh5-u5", "pages": [
+      { "pic": "🗺️🐰", "text": "Mochi wants to go to the zoo. \"Where is the zoo?\"" },
+      { "pic": "⬆️➡️", "text": "\"Go straight. Turn right at the corner. You can see it on your left.\"" },
+      { "pic": "🦁🐘", "text": "Mochi sees a lion and an elephant." },
+      { "pic": "🐼🎋", "text": "The panda is under a tree. It's eating bamboo." }],
+      "questions": [
+        { "q": "Where does Mochi want to go?", "a": ["the zoo", "the park", "the station"] },
+        { "q": "Where does Mochi turn?", "a": ["right", "left", "back"] },
+        { "q": "Where is the panda?", "a": ["under a tree", "on the bus", "in the sea"] }] },
+    { "id": "pet-cafe", "title": "Lunch at the Café", "unit": "nh5-u6", "pages": [
+      { "pic": "☕🐻", "text": "Bramble goes to the Pet Café. \"What would you like?\"" },
+      { "pic": "🍛🧃", "text": "\"I'd like curry and rice and orange juice, please.\"" },
+      { "pic": "💴", "text": "\"How much is it?\" \"It's six hundred yen.\"" },
+      { "pic": "😋", "text": "\"Here you are.\" \"Thank you!\" The curry is delicious." }],
+      "questions": [
+        { "q": "Where does Bramble go?", "a": ["the Pet Café", "the zoo", "school"] },
+        { "q": "What does Bramble eat?", "a": ["curry and rice", "pizza", "sushi"] },
+        { "q": "How much is it?", "a": ["six hundred yen", "five hundred yen", "one hundred yen"] }] },
+    { "id": "my-hero", "title": "Pebble's Hero", "unit": "nh5-u8", "pages": [
+      { "pic": "🐢👵", "text": "Pebble's hero is her grandmother." },
+      { "pic": "🧑‍🍳", "text": "She is a cook. She can cook very well." },
+      { "pic": "💪💗", "text": "She is strong and kind. She helps many people." },
+      { "pic": "🐢🍳", "text": "\"I want to be a cook too!\" says Pebble." }],
+      "questions": [
+        { "q": "Who is Pebble's hero?", "a": ["her grandmother", "her brother", "her teacher"] },
+        { "q": "What is her job?", "a": ["a cook", "a doctor", "a pilot"] },
+        { "q": "What does Pebble want to be?", "a": ["a cook", "a vet", "a singer"] }] },
+    { "id": "weekend", "title": "Stellox's Weekend", "unit": "nh6-u3", "pages": [
+      { "pic": "🦊⛺", "text": "Last weekend, Stellox went camping with his family." },
+      { "pic": "🎣🐟", "text": "He went fishing in the river. He caught a big fish!" },
+      { "pic": "🍢🔥", "text": "They ate the fish for dinner. It was delicious." },
+      { "pic": "🌌⭐", "text": "At night, he saw many stars. It was beautiful." }],
+      "questions": [
+        { "q": "Where did Stellox go?", "a": ["camping", "to the zoo", "to school"] },
+        { "q": "What did he eat for dinner?", "a": ["fish", "pizza", "curry"] },
+        { "q": "What did he see at night?", "a": ["stars", "the sun", "a panda"] }] },
+    { "id": "save-the-sea", "title": "Save the Sea", "unit": "nh6-u6", "pages": [
+      { "pic": "🐢🌊", "text": "Sea turtles live in the sea." },
+      { "pic": "🥤😢", "text": "But there is a lot of plastic in the sea. It's a big problem." },
+      { "pic": "🛍️♻️", "text": "We can use eco-friendly bags. We can recycle plastic." },
+      { "pic": "🐢😊", "text": "Let's save the animals! The sea turtles are happy." }],
+      "questions": [
+        { "q": "Where do sea turtles live?", "a": ["in the sea", "in the desert", "in the forest"] },
+        { "q": "What is the big problem?", "a": ["plastic", "pizza", "rain"] },
+        { "q": "What can we do?", "a": ["We can recycle plastic.", "We can eat plastic.", "We can't do anything."] }] },
+    { "id": "dream", "title": "Pip's Dream", "unit": "nh6-u8", "pages": [
+      { "pic": "🐦✈️", "text": "Pip wants to be a pilot." },
+      { "pic": "🗺️", "text": "\"I want to fly to many countries. I want to see the world.\"" },
+      { "pic": "📚", "text": "Pip studies English and math every day." },
+      { "pic": "🐦🌍", "text": "\"My dream is to fly around the world!\"" }],
+      "questions": [
+        { "q": "What does Pip want to be?", "a": ["a pilot", "a baker", "a vet"] },
+        { "q": "What does Pip study?", "a": ["English and math", "music and P.E.", "science only"] },
+        { "q": "What is Pip's dream?", "a": ["to fly around the world", "to eat a cake", "to sleep"] }] }
+  ]
+}

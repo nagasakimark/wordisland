@@ -2,7 +2,7 @@
 // Activity interface: export start(ctx). Report the result with ctx.finish(result).
 import { el, t, sayable, toast } from '../js/ui.js';
 import { sfx } from '../js/sfx.js';
-import { canSpeak } from '../js/speech.js';
+import { hasAudio } from '../js/speech.js';
 import { chooseRound, grade } from '../js/srs.js';
 import { dayKey, shuffle } from '../js/util.js';
 
@@ -13,14 +13,13 @@ export function start(ctx) {
   const today = dayKey();
   const pool = ctx.words.filter(w => w.ja);
   const round = chooseRound(pool, S.cards, today, ROUND);
-  const voice = canSpeak() && S.player.voice;
   let i = 0, correct = 0, guesses = 0, startT = Date.now(), shown = 0;
   const newStickers = [];
 
   const ask = () => {
     if (i >= round.length) return end();
     const w = round[i];
-    const types = voice ? ['en2ja', 'ja2en', 'listen'] : ['en2ja', 'ja2en'];
+    const types = hasAudio(w.t) ? ['en2ja', 'ja2en', 'listen'] : ['en2ja', 'ja2en'];
     const type = types[(i + (S.cards[w.id]?.box || 0)) % types.length];
     const others = shuffle(pool.filter(x => x.id !== w.id && x.ja !== w.ja && x.t !== w.t)).slice(0, 3);
     const opts = shuffle([w, ...others]);
@@ -48,7 +47,10 @@ export function start(ctx) {
       sfx(ok ? 'good' : 'bad');
       if (type !== 'en2ja' || !ok) speak(w.t);
       const mastered = grade(S.cards, w.id, ok && ms >= C.economy.guessMs, today);
-      if (mastered && !S.stickers[w.id]) { S.stickers[w.id] = today; newStickers.push(w); sfx('sticker'); toast(`New sticker: ${w.t}!`, 'シールを ゲット！'); }
+      if (mastered && !S.stickers[w.id]) {
+        const pages = ctx.core.addSticker(w); newStickers.push(w); sfx('sticker'); toast(`New sticker: ${w.t}!`, 'シールを ゲット！');
+        for (const pg of pages) setTimeout(() => toast(`Album page complete! You got ${C.items[pg.item].name}.`, 'ページ コンプリート！ごほうびを もらった'), 2500);
+      }
       root.querySelector('.fc-card').append(el('div.fc-answer', w.pic || '', ' ', el('b', w.t), ' = ', w.ja));
       i++;
       setTimeout(ask, ok ? 1100 : 2000);
