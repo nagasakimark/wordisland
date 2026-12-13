@@ -20,6 +20,9 @@ export async function loadData() {
   const get = async f => { const r = await fetch(`data/${f}`); if (!r.ok) throw new Error(`data/${f}: ${r.status}`); return r.json(); };
   const [words, units, items, species, economy, pettalk, events, countries, stories, grammar] = await Promise.all(
     ['words.json', 'units.json', 'items.json', 'species.json', 'economy.json', 'pettalk.json', 'events.json', 'countries.json', 'stories.json', 'grammar.json'].map(get));
+  // Picture pets (made by tools/prep-pets.py): recolour settings, wearable anchors and which mood pictures exist.
+  const raster = await get('pets-raster.json').catch(() => ({}));
+  for (const [id, r] of Object.entries(raster)) if (species.species[id]) species.species[id].raster = r;
   Object.assign(C, { words, units, items: items.items, shops: items.shops, species: species.species, colors: species.colors, economy, pettalk,
     events: events.events, countries: countries.countries, stories: stories.stories, grammar: grammar.items });
   C.unitById = Object.fromEntries(words.units.map(u => [u.id, u]));

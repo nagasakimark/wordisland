@@ -42,9 +42,59 @@
    "about": "A bear cub who loves honey.",
    "shape": "bear",
    "art": ""
+  },
+  "nyx": {
+   "name": "Nyx",
+   "ja": "ニクス",
+   "about": "A cool cat with bat wings. Sarcastic, but loyal.",
+   "shape": "fox",
+   "art": ""
+  },
+  "cinder": {
+   "name": "Cinder",
+   "ja": "シンダー",
+   "about": "A tough little dragon with a flame on its tail.",
+   "shape": "turtle",
+   "art": ""
+  },
+  "snicker": {
+   "name": "Snicker",
+   "ja": "スニッカー",
+   "about": "A sneaky raccoon who loves shiny things.",
+   "shape": "bear",
+   "art": ""
+  },
+  "bubbo": {
+   "name": "Bubbo",
+   "ja": "バボ",
+   "about": "A bouncy axolotl who blows bubbles.",
+   "shape": "frog",
+   "art": ""
+  },
+  "wisp": {
+   "name": "Wisp",
+   "ja": "ウィスプ",
+   "about": "A little ghost who loves playing pranks.",
+   "shape": "bird",
+   "art": ""
+  },
+  "mossy": {
+   "name": "Mossy",
+   "ja": "モッシー",
+   "about": "A shy snail with a mushroom shell.",
+   "shape": "turtle",
+   "art": ""
   }
  },
  "colors": {
+  "natural": {
+   "name": "natural",
+   "ja": "もとのいろ",
+   "main": "#d9c3a0",
+   "shade": "#b89c74",
+   "belly": "#f6ead2",
+   "original": true
+  },
   "red": {
    "name": "red",
    "ja": "あか",
@@ -125,7 +175,8 @@
    "main": "#ff8fb1",
    "shade": "#8fb8ff",
    "belly": "#fff3a0",
-   "special": true
+   "special": true,
+   "gradient": true
   },
   "gold": {
    "name": "gold",
@@ -149,6 +200,14 @@
    "main": "#f4f8ff",
    "shade": "#c4d4ea",
    "belly": "#ffffff",
+   "special": true
+  },
+  "stardust": {
+   "name": "stardust",
+   "ja": "ほしくず",
+   "main": "#47d6cc",
+   "shade": "#2aa59d",
+   "belly": "#fff3a8",
    "special": true
   }
  }

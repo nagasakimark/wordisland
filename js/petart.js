@@ -23,7 +23,10 @@ export function renderPet({ species, color, mood = 'happy', size = 220, still = 
   div.dataset.mood = mood;
   div.dataset.species = species;
   div.style.cssText = `--pet-main:${col.main};--pet-shade:${col.shade};--pet-belly:${col.belly};--pet-line:#3b2b4a;width:${size}px;height:${size}px`;
-  if (sp.art) {
+  if (sp.raster) {
+    div.innerHTML = rasterSVG(sp, species);
+    paintRaster(div, sp, species, col);
+  } else if (sp.art) {
     const fill = svg => { div.innerHTML = svg; dressPet(div, wear); };
     if (artCache.has(sp.art)) fill(artCache.get(sp.art));
     else {
@@ -35,6 +38,98 @@ export function renderPet({ species, color, mood = 'happy', size = 220, still = 
   } else div.innerHTML = placeholderSVG(sp.shape);
   dressPet(div, wear);
   return div;
+}
+
+// ---------------- picture pets ----------------
+// A picture pet is one transparent picture per mood (see tools/prep-pets.py), stacked in the same .mood groups the SVG pets use.
+// Colours are applied by recolouring the body pixels only (outline, eyes, cheeks and belly are left alone), so one picture gives every colour.
+const MOOD_FILE = { happy: 'base', excited: 'excited', hungry: 'sad', bored: 'sad', missed: 'sad', sleepy: 'sleepy', messy: 'base' };
+const fileFor = (r, mood) => { const f = MOOD_FILE[mood]; return r.files.includes(f) ? f : 'base'; };
+
+function rasterSVG(sp, species) {
+  const r = sp.raster;
+  const moods = MOODS.map(m => {
+    const f = fileFor(r, m);
+    const mud = m === 'messy' ? `<g fill="#7a5230" opacity=".8"><ellipse cx="${r.slots.body[0] - 18}" cy="${r.slots.body[1]}" rx="9" ry="6"/><ellipse cx="${r.slots.body[0] + 14}" cy="${r.slots.body[1] + 14}" rx="7" ry="5"/><ellipse cx="${r.slots.face[0] + 22}" cy="${r.slots.face[1] + 8}" rx="5" ry="4"/></g>` : '';
+    return `<g class="mood mood-${m}"><image class="pic" data-file="${f}" href="${r.dir}${f}.webp" x="0" y="0" width="200" height="200"/>${mud}</g>`;
+  }).join('');
+  const sl = r.slots;
+  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <ellipse class="shadow" cx="100" cy="191" rx="52" ry="7" fill="#000" opacity=".12"/>
+  <g class="bob">${moods}
+    <g class="slot slot-body" data-x="${sl.body[0]}" data-y="${sl.body[1]}"></g>
+    <g class="slot slot-neck" data-x="${sl.neck[0]}" data-y="${sl.neck[1]}"></g>
+    <g class="slot slot-face" data-x="${sl.face[0]}" data-y="${sl.face[1]}"></g>
+    <g class="slot slot-hat" data-x="${sl.hat[0]}" data-y="${sl.hat[1]}"></g>
+    <g class="slot slot-held" data-x="${sl.held[0]}" data-y="${sl.held[1]}"></g>
+    <g class="slot slot-effect"></g>
+  </g>
+</svg>`;
+}
+
+const recolorCache = new Map();   // "species|file|colour" -> picture URL (or a promise of one)
+function hexToHsv(hex) {
+  const n = parseInt(hex.slice(1), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  let h = d === 0 ? 0 : mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return { h: h * 60, s: mx === 0 ? 0 : d / mx, v: mx };
+}
+function hsv2rgb(h, s, v) {
+  const f = n => { const k = (n + h / 60) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)); };
+  return [f(5) * 255, f(3) * 255, f(1) * 255];
+}
+
+/** Recolour the body pixels of a picture. Returns a promise of an object URL. */
+export function recolorPicture(url, rc, col) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const cv = document.createElement('canvas'); cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+      const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(img, 0, 0);
+      const im = cx.getImageData(0, 0, cv.width, cv.height), px = im.data;
+      const T = hexToHsv(col.main), W = cv.width, H = cv.height;
+      for (let i = 0; i < px.length; i += 4) {
+        if (px[i + 3] < 8) continue;
+        const r = px[i] / 255, g = px[i + 1] / 255, b = px[i + 2] / 255;
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, s = mx === 0 ? 0 : d / mx, v = mx;
+        let w = 0;
+        if (rc.mode === 'hue') {
+          if (s < rc.smin || v < rc.vmin) continue;
+          const h = (d === 0 ? 0 : mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60;
+          const dh = Math.min(Math.abs(h - rc.h), 360 - Math.abs(h - rc.h));
+          w = Math.max(0, Math.min(1, (rc.tol - dh) / (rc.tol * 0.3)));
+        } else {
+          if (s > rc.smax || v < rc.vlo || v > rc.vhi) continue;
+          w = 1;
+        }
+        if (w <= 0) continue;
+        const y = ((i / 4) / W | 0) / H;
+        const th = col.gradient ? (340 - 300 * Math.max(0, Math.min(1, (y - 0.1) / 0.8)) + 360) % 360 : T.h;
+        const ts = col.gradient ? 0.5 : T.s;
+        const ns = rc.mode === 'hue' ? Math.min(1, s / rc.s * ts) : ts * (0.6 + 0.4 * (1 - v));
+        const nv = Math.min(1, v / rc.v * Math.max(T.v, 0.22));
+        const [nr, ng, nb] = hsv2rgb(th, ns, nv);
+        px[i] = px[i] + (nr - px[i]) * w; px[i + 1] = px[i + 1] + (ng - px[i + 1]) * w; px[i + 2] = px[i + 2] + (nb - px[i + 2]) * w;
+      }
+      cx.putImageData(im, 0, 0);
+      cv.toBlob(bl => bl ? resolve(URL.createObjectURL(bl)) : reject(new Error('toBlob')), 'image/png');
+    };
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+
+function paintRaster(div, sp, species, col) {
+  const r = sp.raster, rc = r.recolor;
+  if (!rc || col.original) return;
+  for (const im of div.querySelectorAll('image.pic')) {
+    const f = im.dataset.file, key = `${species}|${f}|${col.main}|${col.gradient ? 'g' : ''}`;
+    const hit = recolorCache.get(key);
+    if (typeof hit === 'string') { im.setAttribute('href', hit); continue; }
+    let pr = hit;
+    if (!pr) { pr = recolorPicture(r.dir + f + '.webp', rc, col); recolorCache.set(key, pr); pr.then(u => recolorCache.set(key, u)).catch(() => recolorCache.delete(key)); }
+    pr.then(u => im.setAttribute('href', u)).catch(() => {});
+  }
 }
 
 // Wearables go into the slot groups. An item with "art" (an SVG/PNG path) is drawn as an image; otherwise its emoji.
