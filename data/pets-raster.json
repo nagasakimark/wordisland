@@ -1,0 +1,454 @@
+{
+ "bramble": {
+  "dir": "assets/pets/bramble/",
+  "files": [
+   "base"
+  ],
+  "recolor": {
+   "mode": "hue",
+   "h": 27.5,
+   "tol": 18,
+   "smin": 0.328,
+   "vmin": 0.3,
+   "s": 0.547,
+   "v": 0.827
+  },
+  "slots": {
+   "hat": [
+    100.0,
+    34.2
+   ],
+   "face": [
+    100.0,
+    80.5
+   ],
+   "neck": [
+    100.0,
+    111.8
+   ],
+   "body": [
+    100.0,
+    144.8
+   ],
+   "held": [
+    168.0,
+    141.5
+   ]
+  },
+  "scale": 1
+ },
+ "bubbo": {
+  "dir": "assets/pets/bubbo/",
+  "files": [
+   "base"
+  ],
+  "recolor": {
+   "mode": "hue",
+   "h": 352.5,
+   "tol": 18,
+   "smin": 0.111,
+   "vmin": 0.3,
+   "s": 0.184,
+   "v": 0.976
+  },
+  "slots": {
+   "hat": [
+    99.8,
+    34.2
+   ],
+   "face": [
+    99.8,
+    80.5
+   ],
+   "neck": [
+    99.8,
+    111.8
+   ],
+   "body": [
+    99.8,
+    144.8
+   ],
+   "held": [
+    181.5,
+    141.5
+   ]
+  },
+  "scale": 1
+ },
+ "chirpa": {
+  "dir": "assets/pets/chirpa/",
+  "files": [
+   "base"
+  ],
+  "recolor": {
+   "mode": "hue",
+   "h": 37.5,
+   "tol": 18,
+   "smin": 0.354,
+   "vmin": 0.3,
+   "s": 0.59,
+   "v": 0.969
+  },
+  "slots": {
+   "hat": [
+    99.8,
+    34.2
+   ],
+   "face": [
+    99.8,
+    80.5
+   ],
+   "neck": [
+    99.8,
+    111.8
+   ],
+   "body": [
+    99.8,
+    144.8
+   ],
+   "held": [
+    177.5,
+    141.5
+   ]
+  },
+  "scale": 1
+ },
+ "cinder": {
+  "dir": "assets/pets/cinder/",
+  "files": [
+   "base"
+  ],
+  "recolor": {
+   "mode": "hue",
+   "h": 12.5,
+   "tol": 18,
+   "smin": 0.409,
+   "vmin": 0.3,
+   "s": 0.682,
+   "v": 0.722
+  },
+  "slots": {
+   "hat": [
+    99.8,
+    34.2
+   ],
+   "face": [
+    99.8,
+    80.5
+   ],
+   "neck": [
+    99.8,
+    111.8
+   ],
+   "body": [
+    99.8,
+    144.8
+   ],
+   "held": [
+    170.0,
+    141.5
+   ]
+  },
+  "scale": 1
+ },
+ "mochi": {
+  "dir": "assets/pets/mochi/",
+  "files": [
+   "base",
+   "sad",
+   "sleepy"
+  ],
+  "recolor": {
+   "mode": "hue",
+   "h": 32.5,
+   "tol": 18,
+   "smin": 0.107,
+   "vmin": 0.3,
+   "s": 0.178,
+   "v": 0.945
+  },
+  "slots": {
+   "hat": [
+    100.0,
+    34.2
+   ],
+   "face": [
+    100.0,
+    80.5
+   ],
+   "neck": [
+    100.0,
+    111.8
+   ],
+   "body": [
+    100.0,
+    144.8
+   ],
+   "held": [
+    182.5,
+    141.5
+   ]
+  },
+  "scale": 1
+ },
+ "mossy": {
+  "dir": "assets/pets/mossy/",
+  "files": [
+   "base"
+  ],
+  "recolor": {
+   "mode": "hue",
+   "h": 12.5,
+   "tol": 18,
+   "smin": 0.389,
+   "vmin": 0.3,
+   "s": 0.648,
+   "v": 0.89
+  },
+  "slots": {
+   "hat": [
+    99.8,
+    34.2
+   ],
+   "face": [
+    99.8,
+    80.5
+   ],
+   "neck": [
+    99.8,
+    111.8
+   ],
+   "body": [
+    99.8,
+    144.8
+   ],
+   "held": [
+    181.0,
+    141.5
+   ]
+  },
+  "scale": 1
+ },
+ "nyx": {
+  "dir": "assets/pets/nyx/",
+  "files": [
+   "base"
+  ],
+  "recolor": {
+   "mode": "neutral",
+   "smax": 0.25,
+   "vlo": 0.1,
+   "vhi": 0.42,
+   "v": 0.2
+  },
+  "slots": {
+   "hat": [
+    100.0,
+    34.2
+   ],
+   "face": [
+    100.0,
+    80.5
+   ],
+   "neck": [
+    100.0,
+    111.8
+   ],
+   "body": [
+    100.0,
+    144.8
+   ],
+   "held": [
+    169.0,
+    141.5
+   ]
+  },
+  "scale": 1
+ },
+ "pebble": {
+  "dir": "assets/pets/pebble/",
+  "files": [
+   "base"
+  ],
+  "recolor": {
+   "mode": "hue",
+   "h": 77.5,
+   "tol": 18,
+   "smin": 0.191,
+   "vmin": 0.3,
+   "s": 0.318,
+   "v": 0.796
+  },
+  "slots": {
+   "hat": [
+    100.0,
+    34.2
+   ],
+   "face": [
+    100.0,
+    80.5
+   ],
+   "neck": [
+    100.0,
+    111.8
+   ],
+   "body": [
+    100.0,
+    144.8
+   ],
+   "held": [
+    180.5,
+    141.5
+   ]
+  },
+  "scale": 1
+ },
+ "puddle": {
+  "dir": "assets/pets/puddle/",
+  "files": [
+   "base"
+  ],
+  "recolor": {
+   "mode": "hue",
+   "h": 77.5,
+   "tol": 18,
+   "smin": 0.328,
+   "vmin": 0.3,
+   "s": 0.546,
+   "v": 0.8
+  },
+  "slots": {
+   "hat": [
+    100.0,
+    42.3
+   ],
+   "face": [
+    100.0,
+    86.1
+   ],
+   "neck": [
+    100.0,
+    115.9
+   ],
+   "body": [
+    100.0,
+    147.2
+   ],
+   "held": [
+    190,
+    144.1
+   ]
+  },
+  "scale": 1
+ },
+ "snicker": {
+  "dir": "assets/pets/snicker/",
+  "files": [
+   "base"
+  ],
+  "recolor": {
+   "mode": "neutral",
+   "smax": 0.2,
+   "vlo": 0.45,
+   "vhi": 0.85,
+   "v": 0.65
+  },
+  "slots": {
+   "hat": [
+    99.8,
+    34.2
+   ],
+   "face": [
+    99.8,
+    80.5
+   ],
+   "neck": [
+    99.8,
+    111.8
+   ],
+   "body": [
+    99.8,
+    144.8
+   ],
+   "held": [
+    187.5,
+    141.5
+   ]
+  },
+  "scale": 1
+ },
+ "stellox": {
+  "dir": "assets/pets/stellox/",
+  "files": [
+   "base"
+  ],
+  "recolor": {
+   "mode": "hue",
+   "h": 227.5,
+   "tol": 18,
+   "smin": 0.15,
+   "vmin": 0.3,
+   "s": 0.25,
+   "v": 0.89
+  },
+  "slots": {
+   "hat": [
+    100.0,
+    34.2
+   ],
+   "face": [
+    100.0,
+    80.5
+   ],
+   "neck": [
+    100.0,
+    111.8
+   ],
+   "body": [
+    100.0,
+    144.8
+   ],
+   "held": [
+    175.5,
+    141.5
+   ]
+  },
+  "scale": 1
+ },
+ "wisp": {
+  "dir": "assets/pets/wisp/",
+  "files": [
+   "base"
+  ],
+  "recolor": {
+   "mode": "neutral",
+   "smax": 0.2,
+   "vlo": 0.842,
+   "vhi": 1.028,
+   "v": 0.965
+  },
+  "slots": {
+   "hat": [
+    99.8,
+    34.2
+   ],
+   "face": [
+    99.8,
+    80.5
+   ],
+   "neck": [
+    99.8,
+    111.8
+   ],
+   "body": [
+    99.8,
+    144.8
+   ],
+   "held": [
+    175.5,
+    141.5
+   ]
+  },
+  "scale": 1
+ }
+}

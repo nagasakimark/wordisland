@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><base href="../"><link rel="stylesheet" href="css/style.css"><title>Pet preview</title>
+<style>body{font-family:sans-serif;margin:12px;background:#fdf8ee}.row{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;align-items:center}h3{margin:14px 0 2px}</style>
+<div id="out"></div>
+<script type="module">
+import * as core from './js/core.js';
+import { renderPet, MOODS } from './js/petart.js';
+await core.loadData();
+const q = new URLSearchParams(location.search), only = q.get('species');
+const out = document.getElementById('out');
+const row = (title, make) => { const h = document.createElement('h3'); h.textContent = title; const r = document.createElement('div'); r.className = 'row'; out.append(h, r); make(r); };
+for (const sp of Object.keys(core.C.species)) {
+  if (only && sp !== only) continue;
+  row(sp + ' moods', r => MOODS.forEach(m => r.append(renderPet({ species: sp, color: 'blue', mood: m, size: 120, still: true }))));
+  row(sp + ' colours', r => Object.keys(core.C.colors).forEach(c => r.append(renderPet({ species: sp, color: c, mood: 'happy', size: 110, still: true }))));
+  if (q.get('wear')) row(sp + ' wearing', r => r.append(renderPet({ species: sp, color: 'pink', mood: 'happy', size: 200, still: true, wear: { hat: 'crown', face: 'sunglasses', neck: 'scarf', held: 'umbrella', body: 'T-shirt' } })));
+}
+document.title = 'ready';
+</script>

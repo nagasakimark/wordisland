@@ -1150,6 +1150,14 @@
    "kind": "certificate",
    "price": 5000,
    "pic": "📜"
+  },
+  "stardust brush": {
+   "name": "stardust brush",
+   "ja": "ほしくずのふで",
+   "kind": "brush",
+   "color": "stardust",
+   "price": 1800,
+   "pic": "🖌️"
   }
  },
  "shops": {
@@ -1283,6 +1291,7 @@
     "starry brush",
     "rainbow brush",
     "gold brush",
+    "stardust brush",
     "adoption certificate"
    ],
    "daily": 7
